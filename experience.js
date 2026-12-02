@@ -582,8 +582,6 @@
       }else{
         const p=S.persona;
         c.fillStyle='#233e9d';c.fillRect(40,208,670,230);
-        c.fillStyle='#7180b5';
-        for(let x=46;x<700;x+=9)for(let y=215;y<433;y+=9)c.fillRect(x,y,1.4,1.4);
         c.save();c.translate(161,322);c.rotate(-.065);
         c.fillStyle='#151e4e';c.fillRect(-91,-91,196,196);
         c.fillStyle='#fff7de';c.fillRect(-98,-98,196,196);

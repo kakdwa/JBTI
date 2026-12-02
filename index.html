@@ -21,7 +21,7 @@
   --green:#2FA84F;          /* 对勾绿 */
   --hl:#FFE94A;             /* 荧光笔 */
   --line:rgba(38,34,27,.16);
-  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'PingFang SC','Noto Sans SC','Microsoft YaHei',monospace;
   --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px);
   /* 手绘歪框 */
@@ -428,8 +428,6 @@ body{
   /* 桌面 = 深色课桌；每个界面是独立的一张卷子 */
   body{
     background:#2E2A22;
-    background-image:radial-gradient(rgba(251,245,230,.07) 1px,transparent 1.5px);
-    background-size:22px 22px;
     padding:44px 28px calc(56px + var(--safe-b));
   }
   .app{max-width:none;min-height:auto}
@@ -521,7 +519,7 @@ body{
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
-<link rel="stylesheet" href="experience.css?v=notebook-1">
+<link rel="stylesheet" href="experience.css?v=quiet-paper-1">
 </head>
 <body>
 <div class="app">
@@ -1566,6 +1564,6 @@ $('probe-input').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventD
 
 </script>
 <script src="persona-cards.js"></script>
-<script src="experience.js?v=notebook-1"></script>
+<script src="experience.js?v=quiet-paper-1"></script>
 </body>
 </html>
