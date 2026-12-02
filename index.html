@@ -2,11 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#fbf5e6">
 <title>JBTI · 职业离谱指数检测</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="JB是Job，别想歪。3分钟测出你的求职方案有多离谱。16种求职人格，2种隐藏人格。">
 <meta property="og:title" content="JBTI · 你的求职方案有多JB？">
-<meta property="og:description" content="JB是Job，别想歪。3分钟，16种求职人格。经检测，我已离谱2.8公里。">
+<meta property="og:description" content="JB是Job，别想歪。3分钟，16种求职人格。查查你和朋友是求职搭子，还是 offer 对家。">
 <meta property="og:type" content="website">
 <style>
 /* ============ TOKENS · 疯批试卷 ============ */
@@ -266,7 +268,7 @@ body{
 .ruler{margin-top:16px;position:relative;height:56px}
 .ruler-track{position:absolute;left:0;right:0;top:26px;height:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 12px,transparent 12px 18px)}
 .ruler-pu{position:absolute;left:-2px;top:-4px;font-size:22px}
-.ruler-pu::after{content:'谱';position:absolute;top:30px;left:3px;font-size:10px;font-family:var(--mono);opacity:.7}
+.ruler-pu::after{content:'梦想工作';white-space:nowrap;position:absolute;top:30px;left:3px;font-size:10px;font-family:var(--mono);opacity:.7}
 .ruler-you{position:absolute;top:0;font-size:22px;transform:translateX(-50%);transition:left 1.2s cubic-bezier(.5,0,.2,1)}
 .ruler-you::after{content:'你';position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:10px;font-family:var(--mono);color:var(--red);font-weight:800}
 .ruler-km{position:absolute;right:0;top:-8px;font-family:var(--mono);font-size:11px;opacity:.7}
@@ -299,7 +301,7 @@ body{
 
 /* 叠加 / 工具包 */
 .combo{margin-top:28px;padding:18px 16px;border:3px solid var(--blue);border-radius:var(--wonky2);background:#fff;box-shadow:5px 6px 0 rgba(47,111,228,.25);transform:rotate(-.4deg)}
-.combo h3{font-size:19px;font-weight:900;margin-bottom:4px}
+.combo summary{font-size:17px;font-weight:900;cursor:pointer;line-height:1.45}.combo[open] summary{margin-bottom:12px}
 .combo p.sub{font-size:13px;opacity:.7;margin-bottom:14px;font-weight:600}
 .combo-selects{display:flex;gap:10px;margin-bottom:13px}
 .combo select{
@@ -409,87 +411,208 @@ body{
 .stage-ask .dream-chips{margin-top:12px}
 .stage-ask .done{font-size:14px;font-weight:700;opacity:.75;margin-top:10px}
 
+/* ============ 桌面端 · 一张摊在桌上的卷子 ============ */
+@media (hover:hover) and (pointer:fine){
+  .cta:hover{translate:-2px -2px;box-shadow:8px 9px 0 var(--red)}
+  .cta.ghost:hover{box-shadow:7px 7px 0 rgba(38,34,27,.25)}
+  .cta.blue:hover{box-shadow:8px 9px 0 rgba(38,34,27,.3)}
+  .opt:hover{background:var(--hl);translate:0 -2px}
+  .tool:hover{translate:0 -2px;box-shadow:6px 7px 0 rgba(38,34,27,.22)}
+  .plat:hover{translate:0 -2px;background:var(--hl)}
+  .q-navbtn:hover{background:var(--hl)}
+  .dream-chips .chip:hover{background:var(--hl);border-color:var(--red)}
+  .share-close:hover{background:rgba(255,255,255,.15)}
+}
+@media (min-width:768px){
+  /* 桌面 = 深色课桌；每个界面是独立的一张卷子 */
+  body{
+    background:#2E2A22;
+    background-image:radial-gradient(rgba(251,245,230,.07) 1px,transparent 1.5px);
+    background-size:22px 22px;
+    padding:44px 28px calc(56px + var(--safe-b));
+  }
+  .app{max-width:none;min-height:auto}
+  .screen{
+    margin:0 auto;width:100%;max-width:620px;
+    min-height:min(calc(100dvh - 100px),860px);
+    padding:28px 46px 48px;overflow:hidden;
+    background:var(--paper);
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,transparent 34px,rgba(229,56,46,.35) 34px,rgba(229,56,46,.35) 36px,transparent 36px);
+    background-size:26px 26px,26px 26px,100% 100%;
+    border:3px solid var(--ink);
+    border-radius:8px 26px 10px 28px/26px 10px 28px 12px;
+    box-shadow:10px 12px 0 rgba(0,0,0,.28),0 30px 60px rgba(0,0,0,.35);
+  }
+  .ticker{margin-left:-46px;margin-right:-46px}
+  .ticker:first-child{margin-top:-28px;padding:8px 0}
+  .share-mask{padding-top:6vh}
+}
+/* ============ 宽屏 · 应用框架：左侧监考台 + 右侧卷面窗格 ============ */
+.rail{display:none}
+@media (min-width:1100px){
+  body{padding:0;height:100dvh;overflow:hidden}
+  .app{display:grid;grid-template-columns:272px minmax(0,1fr);height:100dvh;max-width:none}
+  /* 监考台：常驻应用侧栏 */
+  .rail{
+    display:flex;flex-direction:column;gap:20px;padding:28px 22px 22px;
+    border-right:2px dashed rgba(251,245,230,.14);overflow-y:auto
+  }
+  .rail-tag{transform:rotate(-1.6deg)}
+  .rail-tag b{display:inline-block;font-family:var(--mono);font-size:20px;letter-spacing:.12em;background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:4px 14px 6px 12px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+  .rail-tag span{display:block;margin-top:10px;font-size:12px;font-weight:800;color:rgba(251,245,230,.85);letter-spacing:.14em}
+  .rail-card{
+    background:var(--paper);border:2.5px solid var(--ink);border-radius:var(--wonky2);
+    padding:12px 15px;transform:rotate(.8deg);box-shadow:4px 5px 0 rgba(0,0,0,.35)
+  }
+  .rail-card .rail-line{font-size:13px;font-weight:700;line-height:1.6;padding:6px 0;border-bottom:2px dashed var(--line)}
+  .rail-card .rail-line:last-child{border-bottom:none}
+  .rail-rules{
+    background:var(--hl);border:2.5px solid var(--ink);border-radius:var(--wonky);
+    padding:13px 15px;font-size:12px;font-weight:700;line-height:1.85;transform:rotate(-1.2deg);
+    box-shadow:4px 5px 0 rgba(0,0,0,.35)
+  }
+  .rail-foot{margin-top:auto;font-size:10.5px;line-height:2;color:rgba(251,245,230,.45);letter-spacing:.06em}
+
+  /* 卷面 = 文档窗格：固定高度贴合窗口，纸内滚动 */
+  .screen.on{
+    grid-column:2;width:min(100% - 56px,1160px);max-width:none;
+    height:calc(100dvh - 44px);margin:22px auto;padding:30px 48px 48px;
+    overflow:hidden auto;scrollbar-width:thin;scrollbar-color:rgba(38,34,27,.4) transparent
+  }
+  .screen::-webkit-scrollbar{width:12px}
+  .screen::-webkit-scrollbar-thumb{background:rgba(38,34,27,.32);border-radius:8px;border:3px solid var(--paper)}
+  .screen::-webkit-scrollbar-track{background:transparent}
+  .ticker{margin-left:-48px;margin-right:-48px}
+  .ticker:first-child{margin-top:-30px}
+
+  /* 落地页：满窗 hero，考场信息都在侧栏 */
+  #s-landing.on{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:auto auto 1fr;column-gap:56px;align-content:start}
+  #s-landing .ticker,#s-landing .masthead{grid-column:1/-1}
+  #s-landing .landing-hero{align-self:center;padding:12px 0 36px}
+  #s-landing .grow{display:none}
+  #s-landing .cta-stack{align-self:center;margin-top:0}
+  #s-landing .landing-meta,#s-landing .fineprint{display:none}
+  .jbti-logo{font-size:96px}
+
+  /* 答题页：2×2 答题卡 */
+  .q-title{font-size:24px}
+  #s-question>div:nth-child(2){max-width:860px;width:100%;margin:auto !important}
+  #q-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  #q-opts .opt{margin-bottom:0}
+  #q-opts .q-note{grid-column:1/-1}
+
+  /* 表单页：窗格不变，内容居中收窄 */
+  #s-dream>div:nth-child(2),#s-probe>div:nth-child(2),
+  #s-dream .cta-stack,#s-probe .cta-stack{max-width:680px;width:100%;margin-left:auto;margin-right:auto}
+
+  /* 结果页：左边被批改的卷子，右边配套动作 */
+  #s-result.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start;align-items:start}
+  #s-result>.report{grid-column:1;grid-row:1/span 7;margin-top:12px}
+  #s-result>.toolkit:last-child{grid-column:1/-1;margin-top:40px}
+}
+/* 键盘提示：只给有键盘的宽屏看 */
+.kbd-hint{display:none}
+@media (min-width:1100px) and (hover:hover){
+  .kbd-hint{display:block;text-align:center;margin-top:20px;font-size:11px;letter-spacing:.1em;opacity:.5;font-family:var(--mono)}
+}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
+<link rel="stylesheet" href="experience.css">
 </head>
 <body>
 <div class="app">
 
+<!-- ================= 监考台（宽屏侧栏）================= -->
+<aside class="rail" aria-hidden="true">
+  <div class="rail-tag"><b><i class="jb-ink">JB</i>TI™</b><span>职业离谱指数检测中心</span></div>
+  <div class="rail-card">
+    <div class="rail-line">🐋 监考员：JB测试官</div>
+    <div class="rail-line">⏱ 全程 3 分钟</div>
+    <div class="rail-line">🧬 16+2 种求职人格</div>
+    <div class="rail-line">🔓 无需注册，测完即走</div>
+  </div>
+  <div class="rail-rules">考场纪律：<br>一、禁止代考，代考者按本人离谱处理；<br>二、答案没有对错，只有离谱程度；<br>三、测得准是巧合，测不准是你没听劝。</div>
+  <div class="rail-foot mono">JBTI™ · 潜历出品<br>仅供娱乐 · 请勿写进简历<br>本测试与你想的那两个字没有关系</div>
+</aside>
+
 <!-- ================= LANDING ================= -->
 <div class="screen on" id="s-landing">
-  <div class="ticker"><div class="ticker-track" id="ticker-track"></div></div>
-  <div class="masthead"><b>JBTI™</b><span>卷号 NO.<span id="rpt-no">2026-0000</span></span></div>
-  <div class="landing-hero">
-    <div class="sticker">包测<br>离谱<small>限时免费</small></div>
-    <div class="jbti-logo"><span>J</span><span>B</span><span>T</span><span>I</span></div>
-    <div class="landing-sub">JB 是 Job，别想歪。</div>
-    <div class="duo-banner" id="duo-banner" style="display:none"></div>
-    <p class="landing-slogan">MBTI 测你是谁，<br>JBTI 测你的求职有多 <em>JB</em>。</p>
-    <div class="landing-meta">
-      <span class="chip">⏱ 3分钟</span>
-      <span class="chip">🧬 16+2种求职人格</span>
-      <span class="chip">🔓 无需注册</span>
+  <div class="masthead"><b>潜历出品</b><span>求职人格图鉴 / JBTI</span></div>
+  <section id="invite-panel" class="invite-panel" hidden aria-live="polite"></section>
+  <div class="duo-banner" id="duo-banner" style="display:none"></div>
+  <header class="album-hero">
+    <div class="cover-type">
+      <h1><span>JB</span>TI<span class="hero-period">.</span></h1>
+      <strong>JB 是 Job，<br>你别想歪。</strong>
     </div>
-    <p class="fineprint">
-      本测试与 MBTI 没有任何关系，<b>与你想的那两个字更没有关系</b>。<br>
-      测得准是巧合，测不准是你没听劝。
-    </p>
-  </div>
-  <div class="grow"></div>
-  <div class="cta-stack">
-    <button class="cta" onclick="startTest()">开测，看看我有多离谱</button>
-    <button class="cta ghost" onclick="openGallery()">先偷看 16 种人格图鉴</button>
-  </div>
+    <div class="cover-art"><img src="cover-chair.webp" alt="抱着简历、骑办公椅飞奔的求职者" width="800" height="800" fetchpriority="high"></div>
+    <div class="cover-ticket">
+      <p>测测你的求职人格，看看你离梦中情岗有多离谱。</p>
+      <div class="album-start">
+        <button class="cta" id="start-btn" onclick="startTest()">测测我是哪种 ↗</button>
+        <span>约 3 分钟 · 无需注册</span>
+      </div>
+      <button class="text-action" id="resume-btn" hidden onclick="restoreReport()">查看上次报告</button>
+    </div>
+  </header>
+  <section class="album"><header><h2>求职人格图鉴</h2><span>16 基础款 ＋ 2 隐藏款</span></header>
+    <div id="persona-grid"></div>
+  </section>
 </div>
 
 <!-- ================= QUESTION ================= -->
 <div class="screen" id="s-question">
-  <div class="masthead"><b>JBTI™</b><span>FORM JB-Q · 内部检测用</span></div>
-  <div style="margin-top:16px">
+  <div class="masthead"><b><i class="jb-ink">JB</i>TI™</b><span>求职人格 · 情境题</span></div>
+  <div class="question-sheet">
     <div class="q-progress"><span>第 <b id="q-no">1</b> 题 / 共 15 题</span><span class="mono" id="q-axis-hint"></span></div>
-    <div class="q-bing" id="q-bing"></div>
+
     <div class="q-bar"><i id="q-fill"></i></div>
-    <div class="q-title" id="q-title"><span class="qno">Q1</span>题目加载中…</div>
+    <div class="q-title" id="q-title">题目加载中…</div>
     <div id="q-opts"></div>
     <div class="q-nav">
       <button class="q-navbtn" id="btn-prev" onclick="prevQ()">← 上一题</button>
       <button class="q-navbtn" id="btn-next" onclick="nextQ()">下一题 →</button>
     </div>
+    <div class="kbd-hint">键盘作答：A–E 选答案 · ← → 翻题</div>
   </div>
 </div>
 
 <!-- ================= DREAM JOB ================= -->
 <div class="screen" id="s-dream">
-  <div class="masthead"><b>JBTI™</b><span>最后一步 · 交出理想工作</span></div>
+  <div class="masthead"><b><i class="jb-ink">JB</i>TI™</b><span>最后一步 · 交出理想工作</span></div>
   <div style="margin-top:26px">
-    <div class="dream-label">你理想中的工作是？</div>
-    <div class="dream-hint">随便写，反正会被锐评。写得越具体，评得越准。</div>
+    <div class="dream-label">明早醒来就收到 offer，你希望是哪份工作？</div>
+    <div class="dream-hint">选一个或自己写，揭晓人格和离谱距离。方向还没定也能看人格。</div>
     <input class="dream-input" id="dream-input" maxlength="20" placeholder="例：进红杉做投资 / 当up主 / 考公"
       autocomplete="off" enterkeyhint="done">
     <div class="dream-chips" id="dream-chips"></div>
   </div>
   <div class="grow"></div>
   <div class="cta-stack">
-    <button class="cta" onclick="submitDream()">交卷，等待宣判</button>
+    <p class="privacy-note">职业方向会匿名保存，并和情境答案一起用于生成报告。</p>
+    <button class="cta" onclick="submitDream()">揭晓我的求职人格</button>
     <button class="q-navbtn" style="align-self:flex-start" onclick="backToQuiz()">← 回去改答案</button>
   </div>
 </div>
 
 <!-- ================= PROBE（求职痛点追问）================= -->
 <div class="screen" id="s-probe">
-  <div class="masthead"><b>JBTI™</b><span>附加卷 · 就一道，不算分</span></div>
+  <div class="masthead"><b><i class="jb-ink">JB</i>TI™</b><span>附加卷 · 就一道，不算分</span></div>
   <div style="margin-top:26px">
     <div class="dream-label" id="probe-title">…</div>
     <div class="dream-hint" id="probe-hint">最多选3个。</div>
     <div class="dream-chips" id="probe-chips"></div>
-    <div class="dream-hint" style="margin:20px 0 0">没列到的自己写，越具体鲸鱼评得越狠（可留空）：</div>
+    <div class="dream-hint" style="margin:20px 0 0">没列到的自己写，越具体JB测试官评得越狠（可留空）：</div>
     <input class="dream-input" id="probe-input" maxlength="60" style="font-size:16px"
       placeholder="例：保安亭有没有空调 / 下班会不会被微信追杀" autocomplete="off" enterkeyhint="done">
   </div>
   <div class="grow"></div>
   <div class="cta-stack">
-    <button class="cta" onclick="submitProbe(false)">问完了，看结果</button>
-    <button class="q-navbtn" style="align-self:flex-start" onclick="submitProbe(true)">不打听了，直接看结果 →</button>
+    <button class="cta" onclick="submitProbe(false)">看我的求职建议</button>
+    <button class="q-navbtn" style="align-self:flex-start" onclick="submitProbe(true)">跳过，直接看建议 →</button>
   </div>
 </div>
 
@@ -505,18 +628,25 @@ body{
 <div class="screen" id="s-result">
   <div class="report" id="report-card">
     <div class="report-head">
-      <b>JBTI™ 检测报告</b><span>NO.<span id="rpt-no2">2026-0000</span> · <span id="rpt-date"></span></span>
+      <b><i class="jb-ink">JB</i>TI™ 检测报告</b><span>NO.<span id="rpt-no2">2026-0000</span> · <span id="rpt-date"></span></span>
     </div>
-    <div class="stamp" id="stamp">确诊<small>JBTI CERTIFIED</small></div>
-    <div class="scrawl s1">离谱！</div>
-    <div class="scrawl s2">就这？？</div>
+    <div class="stamp" id="stamp"><span id="stamp-word">确诊</span><small>JBTI CERTIFIED</small></div>
     <div class="report-body">
-      <div class="diag-eyebrow">经检测，你已确诊为</div>
-      <img class="persona-img" id="p-img" alt="" onerror="this.outerHTML='<div class=persona-emoji>'+(window.__pEmoji||'🫥')+'</div>'">
+      <div class="diag-eyebrow" id="result-intro">经检测，你已确诊为</div>
+      <div class="portrait-print">
+        <img class="persona-img" id="p-img" alt="">
+        <span class="persona-emoji" id="portrait-fallback" aria-hidden="true" hidden></span>
+        <div class="mystery-sleeve" aria-hidden="true"></div>
+      </div>
       <div class="persona-name" id="p-name">…</div>
       <div class="persona-code" id="p-code">····</div>
       <div class="persona-tagline" id="p-tag">…</div>
-      <div class="rarity">同类患者占比 <b id="p-rarity">?%</b><span>·</span><span id="p-rarelabel"></span></div>
+      <aside class="personal-receipt" id="personal-receipt" hidden><b id="receipt-label"></b><q id="receipt-answer"></q></aside>
+      <section class="friend-verdict" id="friend-verdict" aria-label="朋友眼中的我" hidden></section>
+      <div class="result-actions"><button class="cta" onclick="inviteProof()">问问朋友，我真这样吗？</button>
+        <button class="text-action" onclick="sharePersonal()">晒我的结果卡 ↗</button></div>
+      <div id="proof-pair" class="reply-pair" hidden></div>
+      <div class="rarity">人格档案 <b id="p-rarity">娱乐设定</b><span>·</span><span id="p-rarelabel"></span></div>
 
       <div class="verdict">
         <div class="v-eyebrow">◉ 人格判词 · 你是哪种求职生物</div>
@@ -530,14 +660,15 @@ body{
 
       <hr class="dashline">
 
+      <div id="undecided-distance" class="score-block-empty" hidden>离谱距离 · 导航正常，目的地随缘。<br><button class="text-action" onclick="renderChips();show('s-dream')">想好了，选个岗位再算</button></div>
       <div class="score-block">
         <div class="score-row">
           <span class="score-label">JB 浓度</span>
           <span class="score-num"><span id="score-jb">0</span><small>%</small></span>
         </div>
-        <div class="score-explain" id="score-explain">JB=Job。数字越高，你的求职方案离现实越远；50%往上就算飘了。</div>
+        <div class="score-explain" id="score-explain">JB=Job。浓度越高，越接近梦想工作，也越不离谱。仅作娱乐参考，不代表录用概率。</div>
         <div class="lipu-line">换算离谱距离：<b id="score-km">0 米</b></div>
-        <div class="score-explain">📜 是谱（现实），🏃 是你。你和谱的距离，就是上面那个数。</div>
+        <div class="score-explain">📜 是梦想工作，🏃 是你。JB 浓度越高，这段离谱距离越短。</div>
         <div class="ruler">
           <span class="ruler-km">单位：离谱公里</span>
           <div class="ruler-track"></div>
@@ -545,13 +676,13 @@ body{
           <span class="ruler-you" id="ruler-you" style="left:4%">🏃</span>
         </div>
         <div class="grade-tag" id="grade-tag">检测中</div>
-        <div class="scrawl s3" style="position:static;display:inline-block;margin-left:10px;transform:rotate(-5deg)">重写！！</div>
+        <div id="score-note" class="scrawl s3" style="position:static;display:inline-block;margin-left:10px;transform:rotate(-5deg)">重写！！</div>
       </div>
 
       <div class="roast">
         <div class="roast-eyebrow">🐋 AI 锐评 · <span id="roast-status">对方正在输入</span></div>
         <div class="roast-text" id="roast-text"><span class="cursor"></span></div>
-        <div class="roast-sign">锐评人：一条神秘的东方鲸鱼（它不用找工作）</div>
+        <div class="roast-sign">锐评人：JB测试官（它不用找工作）</div>
       </div>
 
       <div class="sym">
@@ -562,81 +693,66 @@ body{
   </div>
 
   <div class="share-zone">
-    <button class="cta" onclick="openShare()">📤 生成结果卡 · 喊人来对答案</button>
+    <button class="cta" onclick="sharePersonal()">晒我的结果卡 ↗</button>
     <div class="share-plats">
       <button class="plat" onclick="openShare('xhs')"><span>📕</span>小红书</button>
       <button class="plat" onclick="openShare('wx')"><span>💬</span>微信</button>
       <button class="plat" onclick="openShare('dy')"><span>🎵</span>抖音</button>
       <button class="plat" onclick="openShare('sys')"><span>📲</span>更多</button>
     </div>
-    <div class="share-sub mono">卡片自带二维码 · 我已离谱 <span id="share-km">?</span> · 搭子扫码就能测</div>
+    <div class="share-sub mono">卡片自带二维码 · <span>我已离谱 <span id="share-km">?</span> · </span> 搭子扫码就能测</div>
   </div>
 
   <div class="duo" id="duo-sec">
     <div id="duo-card" style="display:none">
-      <h3>🤝 搭子合盘报告</h3>
-      <p class="sub" id="duo-card-sub">经玄学交叉比对，结果如下。</p>
+      <h3>offer 对家调查报告</h3>
+      <p class="sub" id="duo-card-sub">查查这段友谊有没有岗位竞争。</p>
       <div class="duo-vs">
         <div class="duo-side"><div class="em" id="duo-em-a">🐋</div><div class="nm" id="duo-nm-a">—</div><div class="who" id="duo-who-a">TA</div><div class="jbv" id="duo-jb-a"></div></div>
         <div class="duo-x">VS</div>
         <div class="duo-side"><div class="em" id="duo-em-b">🐋</div><div class="nm" id="duo-nm-b">—</div><div class="who">你</div><div class="jbv" id="duo-jb-b"></div></div>
       </div>
-      <div class="duo-score"><span class="lbl">搭子适配度</span><b id="duo-score">0</b><small>%</small></div>
+      <div class="duo-score"><span class="lbl">对家指数 · 娱乐参考</span><b id="duo-score">0</b><small>%</small></div>
       <div class="duo-title" id="duo-title">…</div>
       <div class="duo-subtitle" id="duo-subtitle"></div>
       <div class="duo-lines" id="duo-lines"></div>
-      <div class="duo-ai-eyebrow" id="duo-ai-eyebrow" style="display:none">🐋 鲸鱼看完这对搭子，有话说</div>
+      <div class="duo-ai-eyebrow" id="duo-ai-eyebrow" style="display:none">🐋 JB测试官看完这对搭子，有话说</div>
       <div class="duo-ai" id="duo-ai" style="display:none"></div>
     </div>
+    <button class="cta blue" id="share-duo" hidden onclick="shareDuo()">把调查结果发回去 ↗</button>
     <div id="duo-invite">
-      <h3 id="duo-invite-h">🤝 拉个搭子来合盘</h3>
-      <p class="sub">ta测完自动出你们的适配度，顺便看看谁离谱得更远。</p>
+      <h3 id="duo-invite-h">你俩是求职搭子，还是 offer 对家？</h3>
+      <p class="sub">嘴上互相内推，背地不会投了同一个岗吧。</p>
       <input class="duo-nick" id="duo-nick" maxlength="8" placeholder="你的代号（选填，默认：神秘搭子）" autocomplete="off">
       <div class="cta-stack">
-        <button class="cta blue" style="font-size:16px;padding:14px 0" onclick="copyDuoLink()">🔗 复制合盘链接，甩给ta</button>
-        <button class="cta ghost" style="font-size:15px;padding:12px 0" onclick="sameDeviceDuo()">📱 ta就在旁边？把手机递过去测</button>
+        <button class="cta blue" style="font-size:16px;padding:14px 0" onclick="copyDuoLink()">查查我的 offer 对家 ↗</button>
+        <button class="cta ghost" style="font-size:15px;padding:12px 0" onclick="sameDeviceDuo()">ta就在旁边？递手机接受调查</button>
       </div>
     </div>
   </div>
 
-  <div class="toolkit">
-    <div class="toolkit-head">
-      <div class="eyebrow">测完了，然后呢</div>
-      <h2>把谱找回来 · 靠谱工具包</h2>
-      <p id="toolkit-lead">离谱不是病，一直离谱才是。三件免费装备，接你回谱上。</p>
-    </div>
-    <button class="tool" onclick="openTool('jobs')">
-      <span class="ic">🧭</span>
-      <span><span class="tt">对谱岗位推荐</span><br><span class="td" id="tool-jobs-desc">按你的人格，捞真的适合你的岗位</span></span>
-      <span class="go">→</span>
-    </button>
-    <button class="tool" onclick="openTool('ddl')">
-      <span class="ic">⏰</span>
-      <span><span class="tt">Deadline 追踪器</span><br><span class="td">秋招 due 全在这，一个不漏</span></span>
-      <span class="go">→</span>
-    </button>
-    <button class="tool" onclick="openTool('ats')">
-      <span class="ic">🩻</span>
-      <span><span class="tt">简历 ATS 雷点检测</span><br><span class="td">30 秒查出简历为什么已读不回</span></span>
-      <span class="go">→</span>
-    </button>
-  </div>
+
+  <section class="social-status" id="social-status" hidden>
+    <h3>朋友有回音了没？</h3>
+    <div id="social-entries" aria-live="polite"></div>
+    <button class="text-action" onclick="refreshSocial(true)">刷新回音</button>
+  </section>
 
   <div class="stage-ask" id="stage-ask" style="display:none">
     <div class="stage-q">📋 档案还差最后一格：你现在是？</div>
     <div class="dream-chips" id="stage-chips" style="justify-content:center"></div>
   </div>
 
-  <div class="combo">
-    <h3>🔐 三重人格叠加解读</h3>
-    <p class="sub">输入你的 MBTI 和星座，鲸鱼会算出更炸裂的东西。</p>
+  <details class="combo">
+    <summary>彩蛋 · 我的 MBTI 和星座也来凑个热闹</summary>
+    <p class="sub">选两个标签，给这张求职工牌添一句内心戏。</p>
     <div class="combo-selects">
-      <select id="sel-mbti"><option value="">MBTI</option></select>
-      <select id="sel-star"><option value="">星座</option></select>
+      <select id="sel-mbti" aria-label="我的 MBTI"><option value="">MBTI</option></select>
+      <select id="sel-star" aria-label="我的星座"><option value="">星座</option></select>
     </div>
-    <button class="cta blue" style="font-size:16px;padding:14px 0" onclick="runCombo()">叠加，让它一次说完</button>
-    <div class="combo-out" id="combo-out"></div>
-  </div>
+    <button class="cta blue" style="font-size:16px;padding:14px 0" onclick="runCombo()">听听我的内心戏</button>
+    <div class="combo-out" id="combo-out" aria-live="polite"></div>
+  </details>
 
   <div class="toolkit" style="margin-top:24px">
     <div class="cta-stack" style="margin-top:18px">
@@ -646,7 +762,7 @@ body{
     <div class="footer-note">
       本测试仅供娱乐 · 请勿写进简历<br>
       为什么这个页脚是灰色的？因为它也没拿到offer<br>
-      AI 角色由一条杭州的鲸鱼友情出演，片酬为零<br>
+      AI 角色由JB测试官友情出演，片酬为零<br>
       JBTI™ · 潜历出品
     </div>
   </div>
@@ -655,12 +771,13 @@ body{
 <!-- 分享浮层 -->
 <div class="share-mask" id="share-mask" onclick="if(event.target===this)closeShare()">
   <div class="share-sheet">
+    <label class="echo-nick-choice" id="echo-name-choice" hidden><input type="checkbox" id="echo-name-check"><span id="echo-name-label"></span></label>
     <div class="share-imgwrap"><img id="share-img" alt="JBTI 结果卡"></div>
     <div class="share-tip">📌 手机长按图片即可保存 / 转发</div>
     <div class="share-plats">
-      <button class="plat" onclick="copyFor('xhs')"><span>📕</span>小红书</button>
-      <button class="plat" onclick="copyFor('wx')"><span>💬</span>微信</button>
-      <button class="plat" onclick="copyFor('dy')"><span>🎵</span>抖音</button>
+      <button class="plat" data-copy="xhs" onclick="copyFor('xhs')"><span>📕</span>小红书</button>
+      <button class="plat" data-copy="wx" onclick="copyFor('wx')"><span>💬</span>微信</button>
+      <button class="plat" data-copy="dy" onclick="copyFor('dy')"><span>🎵</span>抖音</button>
     </div>
     <div class="share-actions">
       <button class="cta blue" onclick="sysShare()">📲 一键分享</button>
@@ -672,18 +789,22 @@ body{
 <div class="toast" id="toast"></div>
 
 <!-- modal -->
-<div class="modal-mask" id="modal-mask" onclick="if(event.target===this)closeModal()">
+<div class="modal-mask" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal-mask" onclick="if(event.target===this)closeModal()">
   <div class="modal">
     <h3 id="modal-title">靠谱工具包</h3>
     <p id="modal-desc">扫码进入潜历，工具全部免费。</p>
-    <div class="qr-slot">🐢</div>
+    <p id="modal-note" class="privacy-note"></p>
     <button class="cta" style="font-size:15px;padding:13px 0" onclick="closeModal()">知道了</button>
   </div>
 </div>
 
 </div>
+<script src="questionnaire.js"></script>
+<script src="report-core.js"></script>
 <script>
 'use strict';
+// Implemented by experience.js after the shared quiz primitives load.
+let runRoast,renderDuoSection,copyDuoLink,sameDeviceDuo,duoScore,buildCard,shareTexts,copyFor,openShare,closeShare,sysShare,openTool,restart;
 /* ============================================================
    CONFIG · 部署时只需要改这里
    API_BASE: 指向 Cloudflare Worker / 云函数代理（见 worker.js）。
@@ -691,99 +812,19 @@ body{
    ============================================================ */
 const CONFIG = {
   API_BASE: 'https://small-limit-15c4.kevinkong-hkkchina.workers.dev/',                       // 例: 'https://jbti-proxy.xxx.workers.dev'
-  TOOL_LINKS: { jobs:'', ddl:'', ats:'' },  // 留空则弹小程序码弹窗
-  REVIEW_MODE: false,                 // true = 审核版：JB浓度 → 离谱指数
+  TOOL_LINKS: { radar:'', match:'', odyssey:'', resume:'' }, // 填入潜历的真实 HTTPS 功能入口
+  HANDOFF_CONTEXT: false, // 潜历支持 jbti_context 协议后再开启，默认不向外传递偏好
+  TRACKING: true,
+  REVIEW_MODE: false,                 // true = 审核版：JB浓度 → 理想工作接近度
   SHARE_URL: ''                       // 分享卡二维码指向的地址，留空 = 当前页面地址
 };
-const JB_WORD = CONFIG.REVIEW_MODE ? '离谱指数' : 'JB 浓度';
+const JB_WORD = CONFIG.REVIEW_MODE ? '理想工作接近度' : 'JB 浓度';
 
 /* ============ 题库 · 15题 ============
    axes: G/L 卷躺 · M/P 钱爱 · S/T 群单 · I/O 体制/野
    d: 离谱行为分 (-1 ~ +2)                     */
-const QUESTIONS = [
- {t:'凌晨2点，due还剩8小时，室友喊你开一把。你的灵魂出窍，看着自己说：',axis:'G/L',o:[
-  {k:'A',t:'「就一把。」然后天亮了，鸟叫了，due还是新的',a:{L:2},d:1},
-  {k:'B',t:'due是什么？能吃吗？好吃吗？给我来一份',a:{L:2},d:2},
-  {k:'C',t:'滚。今晚我跟due单挑，赢的那个活着见太阳',a:{G:2},d:0},
-  {k:'D',t:'左手挂机右手码字，最后两边一起送',a:{G:1},d:1}]},
- {t:'半夜emo，你盯着天花板问自己：我到底图啥？',axis:'M/P',o:[
-  {k:'A',t:'图钱。别的都是包装，钱是本体',a:{M:2},d:0},
-  {k:'B',t:'图爽。人生已经这么苦了，班还不能挑个爱上的吗',a:{P:2},d:0},
-  {k:'C',t:'图热爱！（热爱目前月薪为零，但它会有的）',a:{P:2},d:2},
-  {k:'D',t:'图超越同龄人。具体超到哪，等超了再说',a:{M:2},d:2}]},
- {t:'Coffee chat 在你的世界里是：',axis:'S/T',
-  note:'冷知识：coffee chat = 约个业内人喝咖啡打听行情，留学生求职圈的标配动作。',o:[
-  {k:'A',t:'一周三杯起步，咖啡因和人脉双重成瘾',a:{S:2,G:1},d:0},
-  {k:'B',t:'约过一次。全程「嗯嗯 对 是的 哈哈」，从此戒了',a:{T:2},d:0},
-  {k:'C',t:'？我以为找工作只要好好做题（天真的眼神）',a:{T:1},d:1},
-  {k:'D',t:'跟陌生人喝咖啡？我的社交电量只够扫码点单',a:{T:2},d:0}]},
- {t:'家庭群里，七大姑发起总攻：「毕业准备干啥呀？」',axis:'I/O',o:[
-  {k:'A',t:'「考公！」全群欢呼，妈妈连发六个大拇指',a:{I:2},d:0},
-  {k:'B',t:'「要不……再读个书？」拖字诀，一拖天下无难事',a:{L:1},d:2},
-  {k:'C',t:'甩出五年规划PPT，含甘特图。全群已读不回',a:{G:2,I:1},d:0},
-  {k:'D',t:'「说了你们也不懂，新兴行业。」群里陷入诡异的安静',a:{O:2},d:1},
-  {k:'E',t:'如实汇报：「在投了。」群里安静两秒，姑姑发来一个加油表情包',a:{},d:0}]},
- {t:'刷到「应届生年薪百万」的帖子，你：',axis:'行为',o:[
-  {k:'A',t:'逐帧研究，试图从像素里破译财富密码',a:{M:2},d:2},
-  {k:'B',t:'编的。都是编的。取关，眼不见为净',a:{},d:-1},
-  {k:'C',t:'酸0.5秒，回去继续改我那份月薪五千的简历',a:{G:1},d:0},
-  {k:'D',t:'转发家庭群，配文：「明年的我」',a:{},d:2},
-  {k:'E',t:'不酸也不追，当短视频看完就划走。人各有命',a:{},d:0}]},
- {t:'简历投出去48份，回音：0。此刻的你：',axis:'G/L',
-  note:'冷知识：很多公司用ATS（机筛简历的机器人）做第一轮过滤。你可能啥都没做错，就被机器人干掉了。',o:[
-  {k:'A',t:'继续投。第49份就是天命之子，我赌了',a:{G:2},d:0},
-  {k:'B',t:'是ATS的错。机器人不懂欣赏人类',a:{},d:1},
-  {k:'C',t:'停投闭关，简历不改到发光不出山',a:{G:1,T:1},d:0},
-  {k:'D',t:'先躺会儿。风水轮流转，总会转到我',a:{L:2},d:1}]},
- {t:'小组project开工，你的官方定位：',axis:'S/T',o:[
-  {k:'A',t:'自封PM，把组员安排得明明白白，包括他们的命',a:{S:2,G:1},d:0},
-  {k:'B',t:'领我的活，交我的货，别@我第二次',a:{T:2},d:0},
-  {k:'C',t:'气氛组组长，兼deadline前夜道歉艺术家',a:{S:1,L:1},d:1},
-  {k:'D',t:'全程潜水，pre前一天诈尸式营业',a:{T:1,L:2},d:1}]},
- {t:'「上岸」两个字，对你意味着：',axis:'I/O',o:[
-  {k:'A',t:'编制。一眼望到头？我要的就是这个头',a:{I:2},d:0},
-  {k:'B',t:'给自己打工。替别人搬砖，不如自产自销',a:{O:2},d:1},
-  {k:'C',t:'大厂工牌。挂上那一刻的朋友圈文案我都想好了',a:{I:1,M:1},d:0},
-  {k:'D',t:'岸是弱者的港湾。我，选择当鱼',a:{O:2},d:1}]},
- {t:'假设最俗的二选一真砸到你头上：钱多的不爱，爱的钱砍半。',axis:'M/P',o:[
-  {k:'A',t:'拿钱。爱这个东西，下班以后有的是时间爱',a:{M:2},d:0},
-  {k:'B',t:'选爱。为不爱的东西早起，是当代酷刑',a:{P:2},d:0},
-  {k:'C',t:'都拒了。真命offer还在路上，我等',a:{},d:2},
-  {k:'D',t:'先拿钱多的骑驴找马。驴，不能白骑',a:{M:1,G:1},d:0},
-  {k:'E',t:'不接受设定。我要找的就是又有钱又爱的，找不到就接着找',a:{},d:1}]},
- {t:'你微信里的求职群，现状是：',axis:'S/T',o:[
-  {k:'A',t:'23个，全部星标，消息追得比对象的还紧',a:{S:2},d:0},
-  {k:'B',t:'加了，全员免打扰，红点已攒到四位数',a:{T:1},d:0},
-  {k:'C',t:'我建的群。我发的群规。我踢的人',a:{S:2,G:1},d:0},
-  {k:'D',t:'不加群。信息自己挖，独狼不需要狼群',a:{T:2,O:1},d:0}]},
- {t:'你的领英/LinkedIn，此刻的状态：',axis:'G/L',o:[
-  {k:'A',t:'周更。headline改过八版，一版比一版膨胀',a:{G:2,S:1},d:0},
-  {k:'B',t:'注册于三年前，头像至今是灰色剪影',a:{L:2},d:0},
-  {k:'C',t:'领英？听起来像个英语培训机构',a:{L:1},d:1},
-  {k:'D',t:'从不发言，专门潜水偷看同学都混成啥样了',a:{T:1},d:0}]},
- {t:'五年后，你希望名片上印的是：',axis:'I/O',o:[
-  {k:'A',t:'某单位·某科员。字越少，编制越硬',a:{I:2},d:0},
-  {k:'B',t:'Founder。哪怕公司就我一个人和一个公众号',a:{O:2},d:1},
-  {k:'C',t:'大厂title，越长越好，最好一口气读不完',a:{I:1,M:1},d:0},
-  {k:'D',t:'不要名片。作品会替我说话（作品：暂无）',a:{O:2,P:1},d:1},
-  {k:'E',t:'某公司·某工程师，普普通通的正经title，够用了',a:{I:1},d:0}]},
- {t:'为求职花过的最大一笔钱：',axis:'行为',o:[
-  {k:'A',t:'四位数改简历。改完发现，改的是我的心态',a:{G:1,M:1},d:0},
-  {k:'B',t:'一杯咖啡。coffee chat那杯，喝出过面试',a:{S:1},d:0},
-  {k:'C',t:'零元。白嫖是刻在DNA里的生存智慧',a:{},d:0},
-  {k:'D',t:'没花过钱，但收藏夹里躺着48门「必买」课',a:{L:1},d:1},
-  {k:'E',t:'报过班/考过证/找过中介，四五位数，就当买个心安',a:{M:1,G:1},d:0}]},
- {t:'十年后，你最理想的一帧画面：',axis:'M/P',o:[
-  {k:'A',t:'财务自由，在家族群发红包，单个200的那种',a:{M:2},d:1},
-  {k:'B',t:'干着热爱的事，穷但眼里有光（电费欠费的光）',a:{P:2},d:1},
-  {k:'C',t:'平平安安有班上，工资准时到，就够了',a:{I:1},d:-1},
-  {k:'D',t:'没细想。但直觉告诉我：肯定牛',a:{},d:2}]},
- {t:'最后一题：你猜，这个测试会怎么审判你？',axis:'玄学',o:[
-  {k:'A',t:'肯定说我离谱。没事，离谱是我的舒适区',a:{},d:1},
-  {k:'B',t:'跪求AI嘴下留情，我脆皮',a:{},d:0},
-  {k:'C',t:'我的人生规划密不透风，不服来辩',a:{},d:2},
-  {k:'D',t:'随便。如何呢？又能怎？谁问你了？',a:{L:1},d:0}]}
-];
+const QUESTIONS = JBTIQuestions.questions;
+const QV = JBTIQuestions.version;
 
 /* ============ 16人格 + 2隐藏 ============ */
 const PERSONAS = {
@@ -904,8 +945,8 @@ const PROBE_MAP = {'金融投资':'fin','咨询':'fin','量化':'fin','大厂产
 /* 三种提问框架轮换，framing id 随回答一起入库，等于免费A/B */
 const PROBE_FRAMINGS = [
  {id:'F1', t:d=>'关于「'+d+'」，你最想偷偷打听清楚的是？', h:'JD上不写的才是重点。最多选3个，这题不算分。'},
- {id:'F2', t:d=>'哪些事没问清楚，你不敢签「'+d+'」的offer？', h:'最多选3个。这题不算分，鲸鱼拿去记档案。'},
- {id:'F3', t:d=>'两个「'+d+'」offer工资一样，你会先比什么？', h:'最多选3个。这题不算分，纯属鲸鱼好奇。'}
+ {id:'F2', t:d=>'哪些事没问清楚，你不敢签「'+d+'」的offer？', h:'最多选3个。这题不算分，JB测试官拿去记档案。'},
+ {id:'F3', t:d=>'两个「'+d+'」offer工资一样，你会先比什么？', h:'最多选3个。这题不算分，纯属JB测试官好奇。'}
 ];
 const STAGES = ['在校','应届','工作中','想转行'];
 /* 匿名会话ID：只用于同一人去重，不含任何身份信息 */
@@ -916,21 +957,21 @@ const SID = (()=>{ try{
 }catch(e){ return 's'+Math.random().toString(36).slice(2,12) } })();
 
 /* ============ 状态 ============ */
-const S = {qi:0, ans:[], ax:{G:0,L:0,M:0,P:0,S:0,T:0,I:0,O:0}, d:0, dream:'', card:null, persona:null, jb:0, km:'',
+const S = {qv:QV, qi:0, ans:[], ax:{G:0,L:0,M:0,P:0,S:0,T:0,I:0,O:0}, d:0, dream:'', card:null, persona:null, jb:0, km:'',
   probe:{framing:'',shown:[],picked:[],custom:'',skipped:0,dur:0}, srvId:0, surveySent:false, t0:Date.now(),
   src:(()=>{ try{ return (new URLSearchParams(location.search).get('src')||'').slice(0,12) }catch(e){ return '' } })()};
 
 /* ============ 通用 ============ */
 const $ = id => document.getElementById(id);
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');$(id).scrollTop=0;window.scrollTo(0,0)}
 const RPT = '2026-' + String(Math.floor(1000+Math.random()*9000));
-$('rpt-no').textContent = RPT;
+
 
 /* ============ 谐音梗弹幕（无厘头rap体）============ */
 const JOKES = [
  '为什么面试官都爱吃挂面？因为看到谁都想挂。',
  '大厂跟大肠打架，谁赢了？大肠。因为大厂裁员了。',
- '为什么鲸鱼不投简历？因为海里没有KPI。',
+ '为什么JB测试官不投简历？因为它的工作就是看你投简历。',
  'offer跟我表白，我犹豫了一下，然后呢？没有然后了，它过期了。',
  '为什么ATS不谈恋爱？因为它只会已读不回。',
  '为什么考公人不怕鬼？因为鬼也要考编。',
@@ -943,45 +984,14 @@ function fillTicker(id){
   const half=JOKES.map(j=>'<span>🀄 '+j+'</span>').join('');
   el.innerHTML=half+half; /* 两倍内容做无缝循环 */
 }
-fillTicker('ticker-track');
 
-/* ============ 搭子合盘 ============
-   打分设计（对称、确定，同一对人永远同分）：
-   - 0轴卷躺(权重2.5)、1轴钱爱(2)、3轴体制野(3)：越相似越合，节奏/价值观/赛道对得上才是搭子
-   - 2轴社交单机(1.5)：互补加分，一个拉群一个潜水是黄金分工
-   - JB浓度同频占28%；理想工作同类目+4并点破"既是搭子也是对手"
-   - 用每轴连续倾向度(-10~10)而非二值字母，分数自然铺开；低分档判词也好笑，照样有人晒 */
-const DUO_TITLES=[
- [92,'天选搭子','全网约1%的组合，到了可以互相代投简历的程度'],
- [80,'黄金搭子','组队找工作，效率翻倍，内耗减半'],
- [66,'很搭，能处','一起投简历不累，偶尔互呛助兴'],
- [52,'塑料搭子','表面互相加油，背地互相观望，也算一种平衡'],
- [38,'鸡同鸭讲','聊求职三句就岔道，好在聊八卦还挺合'],
- [24,'相互免疫','你的焦虑传染不到ta，ta的佛系也救不了你'],
- [0,'八字相克','建议只做饭搭子，求职的事各走各的']];
-const DUO_LINES={
- 0:{GG:'双卷合璧：约图书馆没人放鸽子，就是容易互相卷出内伤',
-    GL:'一个卷到闭馆，一个躺到日上三竿，你们的作息这辈子都对不上表',
-    LL:'双躺组合：在一起是真快乐，简历是真的一份没投'},
- 1:{MM:'都是搞钱脑：聊天记录全是「这个能不能赚」，感情反而很纯粹',
-    MP:'一个谈钱一个谈梦想，吃顿饭都能聊出价值观危机，但吵不散',
-    PP:'双为爱发电：理想管够，电费再想办法'},
- 2:{SS:'俩社牛搭伙：宣讲会能开成你们的专场，记得给别人留话筒',
-    ST:'一个负责拉群暖场，一个负责潜水干活，黄金分工就这么诞生的',
-    TT:'双单机玩家：各刷各的题，偶尔交换一个眼神，就算深度社交了'},
- 3:{II:'都奔着编制去：上岸资料无缝共享，万一岗位撞了，考场上别相认',
-    IO:'一个要上岸一个要出海，过年家庭群里互为反面教材',
-    OO:'双野路子：没人劝得住你们，正好，互相壮胆'}};
-const AXIS_WORDS=[['卷','躺'],['搞钱','为爱'],['社牛','单机'],['体制','野路子']];
 
+/* ============ 双人资料编码（兼容旧邀请链接）============ */
 function myLeans(){
   return [['G','L'],['M','P'],['S','T'],['I','O']].map(pair=>{
     const t=S.ax[pair[0]]+S.ax[pair[1]];
     return t? Math.max(-10,Math.min(10,Math.round((S.ax[pair[0]]-S.ax[pair[1]])/t*10))) : 0;
   });
-}
-function myDuoPayload(nick){
-  return {v:1,n:(nick||'').slice(0,8),p:S.persona.code,jb:S.jb,d:(S.card&&S.card.label)||'',dr:S.dream.slice(0,20),l:myLeans()};
 }
 function duoEnc(o){
   const b=new TextEncoder().encode(JSON.stringify(o)); let s='';
@@ -996,51 +1006,13 @@ function duoDec(str){
     const o=JSON.parse(new TextDecoder().decode(b));
     if(!o || !PERSONAS[o.p] || !Array.isArray(o.l) || o.l.length!==4) return null;
     o.l=o.l.map(x=>Math.max(-10,Math.min(10,Math.round(Number(x)||0))));
-    o.jb=Math.max(0,Math.min(99,Math.round(Number(o.jb)||0)));
+    if(o.jb!==null)o.jb=Math.max(0,Math.min(99,Math.round(Number(o.jb)||0)));
     o.n=String(o.n||'').slice(0,8); o.d=String(o.d||'').slice(0,20); o.dr=String(o.dr||'').slice(0,20);
     return o;
   }catch(e){ return null }
 }
-function duoScore(A,B){
-  const lA=A.l.map(x=>x/10), lB=B.l.map(x=>x/10);
-  const sim=i=>1-Math.abs(lA[i]-lB[i])/2;
-  const comp=Math.abs(lA[2]-lB[2])/2;
-  const axisScore=(2.5*sim(0)+2*sim(1)+1.5*comp+3*sim(3))/9;
-  const jbSim=1-Math.abs(A.jb-B.jb)/100;
-  const sameDream=!!(A.d&&B.d&&A.d===B.d);
-  /* 拉伸映射经2万对模拟标定：随机对均值≈60铺满7档，天选档全网≈1%保持稀缺 */
-  let score=Math.round((.72*axisScore+.28*jbSim)*150-41)+(sameDream?4:0);
-  score=Math.max(5,Math.min(99,score));
-  /* 逐轴判词 + 找反差最大的轴 */
-  const lines=[]; let diffIdx=0,diffMax=-1;
-  for(let i=0;i<4;i++){
-    const a='GMSI'[i], b='LPTO'[i];
-    const kA=lA[i]>=0?a:b, kB=lB[i]>=0?a:b;
-    const key=(kA===a&&kB===a)?a+a:((kA===b&&kB===b)?b+b:a+b);
-    lines.push(DUO_LINES[i][key]);
-    const gap=Math.abs(lA[i]-lB[i]);
-    if(gap>diffMax){diffMax=gap;diffIdx=i}
-  }
-  const jbGap=Math.abs(A.jb-B.jb);
-  if(jbGap>=40)lines.push('离谱浓度差了'+jbGap+'个点：一个在平流层飞，一个在地面上追');
-  else if(jbGap<=8)lines.push('离谱浓度几乎同频，难怪一拍即合');
-  if(sameDream)lines.push('还盯上了同一条赛道：平时是搭子，投简历时是对手，先说好谁让谁');
-  /* 判词：特殊组合优先覆盖 */
-  let t=null;
-  if(A.p===B.p&&!PERSONAS[A.p].hidden)t=['世界上的另一个我','连离谱的方式都一模一样，抱团吧'];
-  else if(A.p==='X_SAT'&&B.p==='X_SAT')t=['双星连珠','两颗卫星同轨运行，地面已无人能劝'];
-  else if((A.p==='X_SAT'&&B.p==='X_DIM')||(A.p==='X_DIM'&&B.p==='X_SAT'))t=['天地专线','一个在近地轨道，一个在地下室，信号延迟感人但真挚'];
-  else if(A.p==='X_DIM'&&B.p==='X_DIM')t=['相依为命','两根小火苗，风一吹都晃，凑近点更暖和'];
-  if(!t)for(const bk of DUO_TITLES){ if(score>=bk[0]){t=[bk[1],bk[2]];break} }
-  const w=AXIS_WORDS[diffIdx];
-  const diffText=((lA[diffIdx]>=0)!==(lB[diffIdx]>=0))
-    ? '一个偏'+(lA[diffIdx]>=0?w[0]:w[1])+'，一个偏'+(lB[diffIdx]>=0?w[0]:w[1])
-    : '两人几乎同款，连差异都不明显';
-  return {score,title:t[0],sub:t[1],lines,diffText,sameDream};
-}
-
 /* 进站时识别合盘邀请：链接参数 或 同机模式的本地暂存 */
-const DUO_PARTNER=(()=>{
+let DUO_PARTNER=(()=>{
   try{
     const q=new URLSearchParams(location.search).get('duo');
     if(q){ const o=duoDec(q); if(o) return o; }
@@ -1056,59 +1028,6 @@ if(DUO_PARTNER){
   b.style.display='';
 }
 
-function renderDuoSection(){
-  if(!DUO_PARTNER) return;
-  const pt=DUO_PARTNER, me=myDuoPayload('');
-  const res=duoScore(pt,me);
-  const pp=PERSONAS[pt.p];
-  $('duo-em-a').textContent=pp.emoji; $('duo-nm-a').textContent=pp.name;
-  $('duo-who-a').textContent=pt.n||'神秘搭子'; $('duo-jb-a').textContent=JB_WORD+' '+pt.jb+'%';
-  $('duo-em-b').textContent=S.persona.emoji; $('duo-nm-b').textContent=S.persona.name;
-  $('duo-jb-b').textContent=JB_WORD+' '+S.jb+'%';
-  $('duo-title').textContent='「'+res.title+'」';
-  $('duo-subtitle').textContent=res.sub;
-  const lb=$('duo-lines'); lb.innerHTML='';
-  res.lines.forEach(txt=>{
-    const d=document.createElement('div'); d.className='duo-line';
-    const s1=document.createElement('span'); s1.className='dot'; s1.textContent='▸';
-    const s2=document.createElement('span'); s2.textContent=txt;
-    d.append(s1,s2); lb.appendChild(d);
-  });
-  $('duo-card').style.display='';
-  $('duo-invite-h').textContent='🤝 换你拉下一个搭子';
-  setTimeout(()=>animateNum($('duo-score'),res.score,900),400);
-  runDuoAI(pt,me,res);
-  try{ localStorage.removeItem('jbti_duo_wait') }catch(e){}
-}
-async function runDuoAI(pt,me,res){
-  if(!CONFIG.API_BASE) return;
-  try{
-    const j=await apiPost('/duo',{aName:pt.n||'ta',aPersona:PERSONAS[pt.p].name,aDream:pt.dr||pt.d||'保密',aJb:pt.jb,
-      bPersona:S.persona.name,bDream:S.dream,bJb:S.jb,score:res.score,title:res.title,diff:res.diffText,sameDream:res.sameDream?1:0});
-    if(j.text){
-      $('duo-ai-eyebrow').style.display=''; const el=$('duo-ai'); el.style.display='';
-      typewrite(el,j.text); AI_STATUS.duo='DeepSeek在线 ✓';
-    }
-  }catch(e){ AI_STATUS.duo='失败：'+e.message }
-}
-function duoLink(){
-  const base=(CONFIG.SHARE_URL || (location.origin==='null' ? location.href.split('?')[0] : location.origin+location.pathname));
-  const nick=$('duo-nick').value.trim().slice(0,8)||'神秘搭子';
-  return base+(base.includes('?')?'&':'?')+'duo='+duoEnc(myDuoPayload(nick))+'&src=duo';
-}
-async function copyDuoLink(){
-  if(!S.persona) return;
-  const t='我在JBTI测出「'+S.persona.name+'」，'+JB_WORD+' '+S.jb+'%。点开测完，自动出我们俩的搭子适配度👇\n'+duoLink();
-  toast((await copyText(t))?'合盘链接已复制 ✓ 甩到群里或私发都行':'复制失败了，再点一次试试');
-}
-function sameDeviceDuo(){
-  if(!S.persona) return;
-  const nick=$('duo-nick').value.trim().slice(0,8)||'刚才那位';
-  try{ localStorage.setItem('jbti_duo_wait',duoEnc(myDuoPayload(nick))) }catch(e){}
-  toast('已记住你的结果 ✓ 把手机递给ta，从头测一遍');
-  setTimeout(()=>{ location.href = location.origin==='null' ? location.href.split('?')[0] : location.pathname },1000);
-}
-
 /* ============ 流程：题目 ============ */
 function startTest(){
   S.qi=0; S.ans=[]; S.t0=Date.now();
@@ -1117,16 +1036,16 @@ function startTest(){
 function renderQ(){
   const q = QUESTIONS[S.qi];
   $('q-no').textContent = S.qi+1;
-  $('q-fill').style.width = (S.qi/QUESTIONS.length*100)+'%';
-  $('q-bing').textContent = '👣'.repeat(S.qi) + '〇'.repeat(QUESTIONS.length-S.qi);
-  $('q-axis-hint').textContent = 'AXIS·'+q.axis;
-  $('q-title').innerHTML = '<span class="qno">Q'+(S.qi+1)+'</span>'+q.t;
-  const box = $('q-opts'); box.innerHTML='';
+  $('q-fill').style.width = ((S.qi+1)/QUESTIONS.length*100)+'%';
+
+  $('q-axis-hint').textContent = S.qi===2?'朋友圈':S.qi===4?'岗位收藏夹':S.qi===12?'23:47':'';
+  $('q-title').textContent = q.t;
+  const box = $('q-opts'); box.innerHTML=''; box.dataset.busy='';
   q.o.forEach((o,i)=>{
     const b=document.createElement('button'); b.className='opt';
     if(S.ans[S.qi]===i) b.classList.add('picked');   /* 回看时还原之前的选择 */
     b.innerHTML='<span class="k">'+o.k+'</span><span>'+o.t+'</span>';
-    b.onclick=()=>{ b.classList.add('picked'); setTimeout(()=>pick(i),140) };
+    b.onclick=()=>{ if(box.dataset.busy==='1')return; box.dataset.busy='1'; b.classList.add('picked'); setTimeout(()=>{box.dataset.busy='';pick(i)},140) };
     box.appendChild(b);
   });
   if(q.note){ const n=document.createElement('div'); n.className='q-note';
@@ -1148,7 +1067,7 @@ function nextQ(){
   if(S.ans[S.qi]==null) return;
   S.qi++;
   if(S.qi<QUESTIONS.length) renderQ();
-  else { renderChips(); show('s-dream'); setTimeout(()=>$('dream-input').focus(),300); }
+  else { renderChips(); show('s-dream'); }
 }
 function backToQuiz(){
   S.qi=QUESTIONS.length-1;
@@ -1156,20 +1075,20 @@ function backToQuiz(){
 }
 /* 交卷时从答案记录统一结算四轴和行为分 */
 function tally(){
-  Object.keys(S.ax).forEach(k=>S.ax[k]=0); S.d=0;
-  S.ans.forEach((oi,qi)=>{
-    const o=QUESTIONS[qi].o[oi]; if(!o) return;
-    for(const k in o.a) S.ax[k]+=o.a[k];
-    S.d += o.d||0;
-  });
+  const score=JBTICore.scorePersona(S.ans,S.qv);
+  S.ax=score.ax;
+  S.d=score.d;
+  S.axisLetters=score.letters;
+  S.tieQuestions=score.tieQuestions;
+  return score.code;
 }
 
 /* ============ 流程：理想工作 ============ */
 function renderChips(){
   const box=$('dream-chips'); box.innerHTML='';
   DREAM_CHIPS.forEach(c=>{
-    const s=document.createElement('span'); s.className='chip'; s.textContent=c;
-    s.onclick=()=>{ $('dream-input').value=c; box.querySelectorAll('.chip').forEach(x=>x.classList.remove('picked')); s.classList.add('picked') };
+    const s=document.createElement('button'); s.type='button'; s.className='chip'; s.textContent=c;
+    s.onclick=()=>{ $('dream-input').value=c; submitDream(); };
     box.appendChild(s);
   });
 }
@@ -1181,7 +1100,12 @@ function matchCard(text){
 function submitDream(){
   S.dream = $('dream-input').value.trim() || '还没想好';
   S.card = matchCard(S.dream);
-  renderProbe(); show('s-probe');
+  S.probe = {framing:'',shown:[],picked:[],custom:'',skipped:1,dur:Math.round((Date.now()-S.t0)/1000)};
+  show('s-loading'); runLoading();
+  compute().then(()=>{
+    if(S.surveySent)updateSurvey({probe:S.probe,dream:S.dream,label:S.card?.label,jb:S.jb});
+    showResult();
+  });
 }
 
 /* ============ 流程：痛点追问 ============ */
@@ -1214,15 +1138,14 @@ function submitProbe(skip){
   if(skip){ S.probe.picked=[]; S.probe.custom=''; S.probe.skipped=1; }
   else{ S.probe.custom = $('probe-input').value.trim().slice(0,60); S.probe.skipped=0; }
   S.probe.dur = Math.round((Date.now()-S.t0)/1000);
-  show('s-loading'); runLoading();
-  compute().then(showResult);
+  show('s-result');
 }
-const probeText = () => S.probe.custom || S.probe.picked.join('、');
+const probeText = () => [...S.probe.picked,S.probe.custom].filter(Boolean).join('、');
 
 /* ============ 加载过场 ============ */
 const LOAD_LINES=[
- '正在深度求索你的答案…','鲸鱼看完你的答案，沉默了 0.3 秒…',
- 'J1|为什么鲸鱼不投简历？|因为海里没有KPI。',
+ '正在深度求索你的答案…','JB测试官看完你的答案，沉默了 0.3 秒…',
+ 'J1|为什么JB测试官不投简历？|因为它的工作就是看你投简历。',
  '正在计算你和谱的距离…',
  'J2|为什么面试官都爱吃挂面？|因为看到谁都想挂。',
  '正在联系你的理想工作，对方已读乱回…',
@@ -1241,17 +1164,12 @@ function runLoading(){
 
 /* ============ 打分引擎（确定性）============ */
 function letters(){
-  return [S.ax.G>=S.ax.L?'G':'L', S.ax.M>=S.ax.P?'M':'P', S.ax.S>=S.ax.T?'S':'T', S.ax.I>=S.ax.O?'I':'O'];
+  return S.axisLetters;
 }
 async function compute(){
   const t0=Date.now();
-  tally();
-  const L = letters();
-  /* 隐藏人格触发（条件保密）*/
-  let code;
-  if(S.d>=15) code='X_SAT';
-  else if(S.d<=0) code='X_DIM';
-  else code=L.join('');
+  const code=tally();
+  const L=letters();
   S.persona = PERSONAS[code]; S.persona.code = code;
 
   /* 参数卡：本地命中 → 直接用；未命中且有API → LLM抽取；否则默认卡 */
@@ -1265,7 +1183,8 @@ async function compute(){
   /* 公式：基础带(人格) + 轴错配 + 难度 + 行为分 */
   const p = S.persona;
   let jb;
-  if(p.hidden){ jb = rand(p.base[0],p.base[1]); }
+  if(card.label==='还没想好'){ S.jb=null; S.km=''; return; }
+  if(p.hidden){ const seed=S.ans.reduce((n,v,i)=>(n*31+(v+1)*(i+1))>>>0,17); jb=p.base[0]+seed%(p.base[1]-p.base[0]+1); }
   else{
     const base = (p.base[0]+p.base[1])/2;
     let mis=0, mw=0;
@@ -1278,22 +1197,22 @@ async function compute(){
     jb = Math.round(Math.max(5,Math.min(94,jb)));
     /* 同人格同工作 → 同分：以确定性输入取整，无随机项 */
   }
-  S.jb = Math.round(jb);
-  const kmv = Math.pow(S.jb/100,1.6)*10;
-  S.km = kmv<1 ? Math.round(kmv*1000)+' 米' : kmv.toFixed(1)+' 公里';
+  S.jb = JBTICore.fromLegacyScore(jb);
+  S.km = JBTICore.distance(S.jb);
 
   /* 保证过场至少2.4秒，reveal才有仪式感 */
-  const wait = Math.max(0, 2400-(Date.now()-t0));
+  const wait = Math.max(0, 300-(Date.now()-t0));
   return new Promise(r=>setTimeout(r,wait));
 }
 function rand(a,b){return Math.round(a+Math.random()*(b-a))}
 function grade(jb,code){
+  const absurdity = 100-jb;
   if(code==='X_SAT') return '查无此谱';
   if(code==='X_DIM') return '在谱上焊死了';
-  if(jb<20) return '还在谱上（稀有）';
-  if(jb<45) return '有点离谱';
-  if(jb<70) return '相当离谱';
-  if(jb<90) return '离了个大谱';
+  if(absurdity<20) return '还在谱上（稀有）';
+  if(absurdity<45) return '有点离谱';
+  if(absurdity<70) return '相当离谱';
+  if(absurdity<90) return '离了个大谱';
   return '离谱到家了';
 }
 
@@ -1303,64 +1222,72 @@ function showResult(){
   const p=S.persona;
   $('rpt-no2').textContent=RPT;
   $('rpt-date').textContent=new Date().toLocaleDateString('zh-CN');
-  window.__pEmoji=p.emoji;
-  if(p.hidden){ $('p-img').outerHTML='<div class="persona-emoji" id="p-img">'+p.emoji+'</div>' }
-  else $('p-img').src='./'+p.code+'.webp';
+  const portrait=$('p-img'),fallback=$('portrait-fallback');
+  portrait.hidden=false;fallback.hidden=true;fallback.textContent=p.emoji;
+  portrait.onerror=()=>{portrait.hidden=true;fallback.hidden=false};
+  portrait.src='./'+p.code+'.webp';
   $('p-name').textContent=p.name;
   $('p-code').textContent=p.hidden?'HIDDEN · '+p.code.replace('X_',''):p.code.split('').join(' · ');
   $('p-tag').textContent='"'+p.tag+'"';
-  $('p-rarity').textContent=p.rar+'%';
+  $('p-rarity').textContent='娱乐设定';
   $('p-desc').textContent=p.desc;
-  $('p-rarelabel').textContent=p.hidden?'隐藏人格，恭喜（吗）':(p.rar<4?'稀有患者':'常见病，别慌');
+  $('p-rarelabel').textContent=p.hidden?'隐藏人格':'16 种人格之一';
   document.querySelector('.score-block .score-label').textContent=JB_WORD;
-  $('score-explain').textContent=(CONFIG.REVIEW_MODE?'':'JB=Job。')+'数字越高，你的求职方案离现实越远；50%往上就算飘了。';
+  $('score-explain').textContent=(CONFIG.REVIEW_MODE?'':'JB=Job。')+'浓度越高，越接近梦想工作，也越不离谱。仅作娱乐参考，不代表录用概率。';
   $('sym-list').innerHTML=p.sym.map(s=>'<div class="sym-item"><span class="dot">▸</span><span>'+s+'</span></div>').join('');
   renderAxes();
-  $('toolkit-lead').textContent = p.code==='X_DIM'
-    ? '你不是没实力，是不敢投。三件免费装备，陪你投出第一份。'
-    : '离谱不是病，一直离谱才是。三件免费装备，接你回谱上。';
-  $('tool-jobs-desc').textContent = p.hidden?'按你的隐藏人格，捞真的适合你的岗位':'适合「'+p.name+'」体质的岗位，我筛好了';
   fillTicker('ticker-track2');
   show('s-result');
 
   /* 数字滚动 + 盖章 + 尺子 */
-  animateNum($('score-jb'),S.jb,900);
-  setTimeout(()=>{ $('score-km').textContent=S.km; $('share-km').textContent=S.km;
-    $('grade-tag').textContent=grade(S.jb,p.code);
-    $('ruler-you').style.left=Math.max(4,Math.min(96,S.jb))+'%'; },900);
-  setTimeout(()=>$('stamp').classList.add('slam'),1250);
-  setTimeout(()=>runRoast(),1500);
+  const hasDistance=Number.isFinite(S.jb);
+  document.querySelector('.score-block').hidden=!hasDistance;
+  $('undecided-distance').hidden=hasDistance;
+  document.querySelector('.share-sub').firstElementChild.hidden=!hasDistance;
+  if(hasDistance){
+    animateNum($('score-jb'),S.jb,900);
+    setTimeout(()=>{ $('score-km').textContent=S.km; $('share-km').textContent=S.km;
+      $('grade-tag').textContent=grade(S.jb,p.code);
+      $('score-note').textContent=S.jb>=80?'稳住！':S.jb>=55?'再靠近点！':'重写！！';
+      $('ruler-you').style.left=Math.max(4,Math.min(96,100-S.jb))+'%'; },900);
+  }
+  setTimeout(()=>$('stamp').classList.add('slam'),220);
+  runRoast();
   setTimeout(()=>buildCard().catch(()=>{}),1800);  /* 预生成分享卡，点开即秒出 */
   initComboSelects();
   sendSurvey(); initStage(); renderDuoSection();
 }
 
 /* ============ 调研数据上报（匿名，静默失败）============ */
+let surveyRequest;
 function sendSurvey(){
   if(!CONFIG.API_BASE || S.surveySent) return;
   S.surveySent = true;
-  apiPost('/survey',{
+  surveyRequest=apiPost('/survey',{
     sid:SID, framing:S.probe.framing, dream:S.dream, label:(S.card&&S.card.label)||'',
     shown:S.probe.shown, picked:S.probe.picked, custom:S.probe.custom, skipped:S.probe.skipped,
     persona:S.persona.code, jb:S.jb, src:S.src, dur:S.probe.dur
-  }).then(j=>{ S.srvId = j.id||0 }).catch(()=>{});
+  }).then(j=>j.id||0).catch(()=>0);
+  surveyRequest.then(id=>{ S.srvId=id; });
 }
-function updateSurvey(patch){
-  if(!CONFIG.API_BASE || !S.srvId) return;
-  apiPost('/survey', Object.assign({id:S.srvId}, patch)).catch(()=>{});
+async function updateSurvey(patch){
+  const id=S.srvId || await surveyRequest;
+  if(!CONFIG.API_BASE || !id) return;
+  apiPost('/survey', {id,sid:SID,...patch}).catch(()=>{});
 }
 function initStage(){
   if(!CONFIG.API_BASE) return;
-  const box=$('stage-chips'); box.innerHTML='';
+  const box=$('stage-chips'); if(!box)return; box.innerHTML='';
   STAGES.forEach(st=>{
     const s=document.createElement('span'); s.className='chip'; s.textContent=st;
     s.onclick=()=>{ updateSurvey({stage:st});
-      $('stage-ask').innerHTML='<div class="done">收到，鲸鱼记在小本本上了 🐋</div>'; };
+      $('stage-ask').innerHTML='<div class="done">收到，JB测试官记在小本本上了 🐋</div>'; };
     box.appendChild(s);
   });
   $('stage-ask').style.display='';
 }
 function animateNum(el,target,dur){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=target;return}
   const t0=performance.now();
   (function step(t){const k=Math.min(1,(t-t0)/dur);el.textContent=Math.round(target*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0);
   setTimeout(()=>{el.textContent=target},dur+150);   /* 页面被切后台时rAF会停摆，兜底写终值 */
@@ -1373,45 +1300,12 @@ function renderAxes(){
     const a=S.ax[pairs[i][0]], b=S.ax[pairs[i][1]], t=a+b;
     const pa=t?Math.round(a/t*100):50, pb=100-pa;   /* 倾向强度：实测里最受欢迎的板块，给足信息量 */
     const win = p.hidden ? -1 : ('GMSI'[i]===L[i]?0:1);
+    const tieNote=!p.hidden && S.tieQuestions[i] ? '<small>同分，按第 '+S.tieQuestions[i]+' 题判定</small>' : '';
     return '<div class="axis-row">'+
-      '<div class="axis-cell'+(win===0?' win':'')+'">'+pair[0]+'<span class="axis-pct">'+pa+'%</span></div>'+
+      '<div class="axis-cell'+(win===0?' win':'')+'">'+pair[0]+'<span class="axis-pct">'+pa+'%</span>'+(win===0?tieNote:'')+'</div>'+
       '<span class="axis-vs">VS</span>'+
-      '<div class="axis-cell'+(win===1?' win':'')+'">'+pair[1]+'<span class="axis-pct">'+pb+'%</span></div></div>';
+      '<div class="axis-cell'+(win===1?' win':'')+'">'+pair[1]+'<span class="axis-pct">'+pb+'%</span>'+(win===1?tieNote:'')+'</div></div>';
   }).join('');
-}
-
-/* ============ AI 锐评：API流式 → 失败走模板 ============ */
-async function runRoast(){
-  const el=$('roast-text');
-  let text='';
-  if(CONFIG.API_BASE){
-    try{ text = await apiRoast(); }catch(e){ text=''; }
-  }
-  const live=!!text;
-  if(!text) text = localRoast();
-  typewrite(el,text,()=>{$('roast-status').textContent=live?'锐评完毕 · AI在线':'锐评完毕 · 本地模板'});
-}
-function typewrite(el,text,done){
-  el.innerHTML=''; let i=0;
-  const cur=document.createElement('span');cur.className='cursor';
-  const tick=()=>{ if(i<text.length){ el.textContent=text.slice(0,++i); el.appendChild(cur); setTimeout(tick,text.length>90?28:38) } else {cur.remove(); done&&done()} };
-  tick();
-}
-function localRoast(){
-  const p=S.persona, c=S.card, L=letters();
-  if(p.code==='X_SAT') return '不评了。你的答案我看了三遍，每一题都选在了大气层。理想工作是「'+S.dream+'」？可以，反正你已经在轨道上了，顺路。建议保持通讯畅通，等信号。';
-  if(p.code==='X_DIM') return '你可能是今天唯一一个不需要泼冷水的人，你自带冰窖。「'+S.dream+'」其实没你想的那么远，远的是你和"投出第一份简历"之间的距离。先投一份，就今天，鲸鱼看着你。';
-  if(c.unknown) return '「'+S.dream+'」？这个职业我在人类招聘市场查了三遍，查无此谱。要么是你走得太前面，要么是你在逗一条鲸鱼。本着疑罪从有的原则，先按'+p.name+'的常规离谱量刑，不服的话，写个真的工作再来。';
-  if(c.funny==='undecided') return '理想工作填「'+S.dream+'」？连方向都懒得选，'+p.name+'的含金量还在上升。别人是理想太满，你是画布全空。好消息是空白画布不会离谱，坏消息是它也不会上岸。';
-  if(c.funny==='unemployed') return '理想工作是「'+S.dream+'」，很诚实，我尊重。但'+p.name+'想不上班，通常需要先上过班，而这一步在你的规划里好像还是虚线。建议把"不上班"设为十年目标，先解决下个月。';
-  /* 常规：点名gap */
-  const gapAxis=[];
-  if(c.pro){ const an=[['卷','躺'],['搞钱','为爱'],['社交','单机'],['体制','野路子']];
-    for(let i=0;i<4;i++) if(L[i]!==c.pro[i]&&c.w[i]>=2) gapAxis.push('人家要「'+an[i]['GMSI'[i]===c.pro[i]?0:1]+'」型选手，你是「'+an[i]['GMSI'[i]===L[i]?0:1]+'」型体质');
-  }
-  const gapLine = gapAxis.length? gapAxis[0]+'，光这一条就吃掉你一半浓度。':'方向倒是对得上，离谱主要离在执行栏：你的行动量和你的野心不在一个次元。';
-  const hardLine = c.hard>=5?'再加上「'+c.label+'」这条道门槛顶格、人均卷王，':(c.crowd>=5?'再加上这条赛道的拥挤程度堪比早八地铁，':'');
-  return '「'+S.dream+'」配'+p.name+'，有创意。'+gapLine+hardLine+'离谱'+S.km+'不算绝症，'+(S.jb>=70?'但按你现在的走法，谱只会越甩越远。':'拉回来一半，故事就成立了。')+'处方在下面，免费的。';
 }
 
 /* ============ MBTI × 星座 叠加 ============ */
@@ -1422,56 +1316,25 @@ function initComboSelects(){
   MBTIS.forEach(m=>$('sel-mbti').add(new Option(m,m)));
   STARS.forEach(s=>$('sel-star').add(new Option(s+'座',s)));
 }
-const M_FRAG={
- E:'能量来自人群，面试全靠现挂，尬聊都能聊出主场感',
- I:'内心戏产量惊人，一场面试脑内预演八十遍，正片反而卡壳',
- N:'蓝图是真的会画，直接画到2035年，中间步骤为空',
- S:'账是真的会算，连梦想都要先过一遍性价比审计',
- T:'嘴是真的毒，锐评别人的offer头头是道，轮到自己就沉默',
- F:'心是真的软，拒绝一个offer要内疚三天，仿佛欠了HR的',
- J:'计划表做得比人生还精美，Notion里的自己早就上岸了',
- P:'deadline是真正的第一生产力，不到最后一夜不知道自己多强'};
-const STAR_FRAG={
- 白羊:'冲动投递第一名，JD只看头三行就点了申请',
- 金牛:'谈薪从不脸红，谈理想反而支支吾吾',
- 双子:'职业规划一天换八版，每版都深信不疑',
- 巨蟹:'offer签不签，要先发回家庭群公投',
- 狮子:'面试自带主角光环，被拒都觉得是剧情需要',
- 处女:'简历改到第38版仍未投出，追求一种投递界的洁癖',
- 天秤:'两个offer能纠结到双双过期，最后一个没捞着',
- 天蝎:'表面云淡风轻，实则已把面试官的领英翻到了2014年',
- 射手:'裸辞界的天选之人，说走就走，走完再想',
- 摩羯:'卷是刻进骨头的，休息时会产生负罪感',
- 水瓶:'赛道选得没人看得懂，包括水瓶自己',
- 双鱼:'把找工作过成了行为艺术，且简历里含有诗'};
-const COMBO_TITLE=[
- [80,'「三高晚期」：理想高、心气高、离地高，且拒绝治疗'],
- [60,'「高危离谱体质」：理想的产能远超行动的消化系统'],
- [40,'「间歇性清醒患者」：白天认清现实，深夜重新离谱'],
- [20,'「伪淡人」：看着风平浪静，野心在心里偷偷发酵'],
- [0,'「过度贴地飞行」：谱倒是没离，就是活得有点太用力地不用力']];
-function comboTitle(jb){for(const [t,s] of COMBO_TITLE) if(jb>=t) return s; return COMBO_TITLE[4][1]}
+const STAR_NOTE={
+ 白羊:'趁我还有冲劲，先按发送。',金牛:'薪资那栏值得再放大一点。',双子:'这个方向很好，上一个也很好。',巨蟹:'发家庭群看看，投票五分钟后截止。',狮子:'入职照就用左脸，显得像领导。',处女:'等等，行距好像差了半个像素。',天秤:'这两个岗位要不再各开一个对比表？',天蝎:'先研究一下面试官十年前的动态。',射手:'出差可以，最好直接派我去海边。',摩羯:'今晚先把明天的待办也做了。',水瓶:'岗位职责最后一条，好像可以发明个新职业。',双鱼:'通勤路上有海，就算半份福利。'};
+let comboRequest=0;
 async function runCombo(){
-  const m=$('sel-mbti').value, st=$('sel-star').value, out=$('combo-out');
-  if(!m||!st){ out.textContent='把两个都选上，鲸鱼才肯开口。'; return; }
-  updateSurvey({mbti:m, star:st});
-  out.textContent='🐋 正在深度求索三重玄学数据库…';
-  let text='';
-  if(CONFIG.API_BASE){ try{ text=await apiCombo(m,st) }catch(e){} }
-  if(!text){
-    const p=S.persona;
-    const frag1=M_FRAG[m[0]], frag2=M_FRAG[m[1]], frag3=M_FRAG[m[3]];
-    text = '【会诊报告】'+m+' × '+st+'座 × '+p.name+'\n'
-      +'经鲸鱼交叉比对三大玄学数据库，判定你属于'+comboTitle(S.jb)+'。\n'
-      +'拆开看：'+m+'这边，'+frag1+'；'+frag2+'；偏偏还'+frag3+'。'
-      +'再叠上'+st+'座的被动技能：'+STAR_FRAG[st]+'。'
-      +'最后由「'+p.name+'」（'+p.tag.replace(/。$/,'')+'）负责把以上全部buff实体化，形成闭环。\n'
-      +(S.jb>=60
-        ?'临床表现：你不是在找工作，你是在用找工作的形式进行一场大型行为艺术，且暂无谢幕计划。三个系统在你身上达成了罕见共识：谱，还能再离远一点。'
-        :'临床表现：三个系统互相制衡，你体内住着一个做梦的、一个算账的、一个看戏的，目前看戏的占上风。这种体质离谱得很克制，属于「有救，且救起来不贵」。')
-      +'\n处置建议：原图转发搭子群，配文「快来看我被AI会诊了」。';
+  const m=$('sel-mbti').value,st=$('sel-star').value,out=$('combo-out'),request=++comboRequest;
+  if(!m||!st){out.textContent='还差一个搭子，把 MBTI 和星座都选上。';return}
+  updateSurvey({mbti:m,star:st});
+  const heading=m+' × '+st+'座 × '+S.persona.name;
+  const evidence=window.__JBTI__?.getReport?.()?.evidence[0];
+  const echo=evidence?'\n你在第 '+evidence.q+' 题选过「'+evidence.answer+'」':'';
+  const show=line=>{out.textContent=heading+'\n'+line+echo};
+  const setup=m.endsWith('J')?'我把求职计划写到了周五，最后一栏备注是：':'我到截止前十分钟才打开岗位详情，第一反应是：';
+  show(setup+STAR_NOTE[st]);
+  if(CONFIG.API_BASE){
+    try{
+      const line=await apiCombo(m,st);
+      if(line&&line.length<=65&&request===comboRequest&&$('sel-mbti').value===m&&$('sel-star').value===st)show(line);
+    }catch{}
   }
-  typewrite(out,text);
 }
 
 /* ============ API 层（有代理时启用）============ */
@@ -1493,14 +1356,14 @@ async function apiPost(path,payload,timeoutMs){
   let r;
   try{
     r=await fetch(API_ROOT+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl.signal});
+    if(!r.ok){
+      let detail='';try{detail=(await r.json()).detail||''}catch(_){}
+      throw new Error('HTTP '+r.status+(detail?' · '+detail:''));
+    }
+    return await r.json();
   }catch(e){
     throw new Error(ctl.signal.aborted?'timeout':String(e&&e.message||e));
   }finally{ clearTimeout(tid) }
-  if(!r.ok){
-    let detail='';try{detail=(await r.json()).detail||''}catch(_){}
-    throw new Error('HTTP '+r.status+(detail?' · '+detail:''));
-  }
-  return r.json();
 }
 async function apiExtract(dream){
   try{
@@ -1510,16 +1373,9 @@ async function apiExtract(dream){
     return {label:dream,pro:j.pro,w:j.w,hard:j.hard,crowd:j.crowd,clear:j.clear};
   }catch(e){AI_STATUS.extract='失败：'+e.message;console.warn('[JBTI] /extract 已降级本地：',e.message);throw e}
 }
-async function apiRoast(){
-  try{
-    const j=await apiPost('/roast',{persona:S.persona.name,code:S.persona.code,tag:S.persona.tag,letters:letters().join(''),dream:S.dream,jb:S.jb,km:S.km,card:S.card,probe:probeText()});
-    AI_STATUS.roast='DeepSeek在线 ✓';
-    return j.text||'';
-  }catch(e){AI_STATUS.roast='失败：'+e.message;console.warn('[JBTI] /roast 已降级本地模板：',e.message);throw e}
-}
 async function apiCombo(m,st){
   try{
-    const j=await apiPost('/combo',{persona:S.persona.name,mbti:m,star:st,jb:S.jb,dream:S.dream});
+    const j=await apiPost('/combo',{edition:'card',persona:S.persona.name,mbti:m,star:st});
     AI_STATUS.combo='DeepSeek在线 ✓';
     return j.text||'';
   }catch(e){AI_STATUS.combo='失败：'+e.message;console.warn('[JBTI] /combo 已降级本地模板：',e.message);throw e}
@@ -1633,23 +1489,6 @@ function shareLink(src){
   if(src && !/[?&]src=/.test(url)) url += (url.includes('?')?'&':'?')+'src='+src;
   return url;
 }
-function shareTexts(){
-  const p=S.persona;
-  const u=k=>shareLink(k);
-  return {
-    xhs:'测了个爆火的JBTI求职人格，我是「'+p.name+'」🤣\n'+p.tag+'\n'+JB_WORD+' '+S.jb+'%，已离谱'+S.km+'。\nJB是Job，别想歪！3分钟测出你的求职人格，评论区对答案👇\n'+u('xhs')+'\n#JBTI #求职人格测试 #秋招 #校招 #求职 #MBTI #大学生 #应届生',
-    wx:'经JBTI检测，我已确诊「'+p.name+'」，'+JB_WORD+' '+S.jb+'%，离谱'+S.km+'。JB是Job，别想歪。3分钟，来对答案：'+u('wx'),
-    dy:'确诊「'+p.name+'」，'+JB_WORD+' '+S.jb+'%🤡 JB是Job别想歪，你也来测 '+u('dy')+' #JBTI #求职人格测试 #秋招 #大学生',
-    sys:'我在JBTI测出「'+p.name+'」，已离谱'+S.km+'。JB是Job，别想歪。你也来测：'+u('sys')
-  };
-}
-
-/* --- Canvas 绘制结果卡 --- */
-function buildCard(){
-  if(shareState.promise) return shareState.promise;
-  shareState.promise=_buildCard().catch(e=>{shareState.promise=null;throw e});
-  return shareState.promise;
-}
 function _wrap(c,text,maxW,maxLines){
   const lines=[];let cur='';
   for(const ch of text){
@@ -1660,128 +1499,6 @@ function _wrap(c,text,maxW,maxLines){
   if(maxLines&&lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]=lines[maxLines-1].slice(0,-1)+'…'}
   return lines;
 }
-async function _buildCard(){
-  const p=S.persona;
-  const img=p.hidden?null:await new Promise(res=>{
-    const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='./'+p.code+'.webp';
-  });
-  const W=750,H=1210,d=2;
-  const cv=document.createElement('canvas');cv.width=W*d;cv.height=H*d;
-  const c=cv.getContext('2d');c.scale(d,d);
-  const INK='#26221B',RED='#E5382E',HL='#FFE94A',PAPER='#FBF5E6',PAPER2='#F4EBD3';
-  const SANS='-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif';
-  const MONO='ui-monospace,"SF Mono",Menlo,monospace';
-  const f=(size,weight,fam)=>{c.font=(weight||700)+' '+size+'px '+(fam||SANS)};
-  const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
-  /* 卷面底 + 格纹 */
-  c.fillStyle=PAPER;c.fillRect(0,0,W,H);
-  c.strokeStyle='rgba(38,34,27,.10)';c.lineWidth=1;
-  for(let g=0;g<=H;g+=26){c.beginPath();c.moveTo(0,g);c.lineTo(W,g);c.stroke()}
-  for(let g=0;g<=W;g+=26){c.beginPath();c.moveTo(g,0);c.lineTo(g,H);c.stroke()}
-  /* 白卡 */
-  rr(28,30,W-56,H-60,18);c.fillStyle='#fff';c.fill();c.lineWidth=5;c.strokeStyle=INK;c.stroke();
-  /* 胶带 */
-  c.save();c.globalAlpha=.8;c.fillStyle=HL;
-  c.save();c.translate(130,30);c.rotate(-.09);c.fillRect(-46,-13,92,26);c.restore();
-  c.save();c.translate(W-130,30);c.rotate(.1);c.fillRect(-46,-13,92,26);c.restore();
-  c.restore();
-  /* 卷头 */
-  c.fillStyle=INK;c.textAlign='left';c.textBaseline='alphabetic';
-  f(24,900,MONO);c.fillText('JBTI™ 检测报告',62,94);
-  f(16,700,MONO);c.textAlign='right';
-  c.fillText('NO.'+RPT+' · '+new Date().toLocaleDateString('zh-CN'),W-62,94);
-  c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(60,112);c.lineTo(W-60,112);c.stroke();
-  f(19,700,MONO);c.textAlign='center';c.fillStyle='rgba(38,34,27,.75)';
-  c.fillText('经 检 测 ， 你 已 确 诊 为',W/2,158);
-  /* 人格图 */
-  const iw=250,ix=(W-iw)/2,iy=184;
-  rr(ix,iy,iw,iw,26);c.save();c.clip();
-  if(img)c.drawImage(img,ix,iy,iw,iw);
-  else{
-    c.fillStyle=PAPER2;c.fillRect(ix,iy,iw,iw);
-    f(120,400);c.fillStyle=INK;c.textBaseline='middle';c.fillText(p.emoji,W/2,iy+iw/2+8);c.textBaseline='alphabetic';
-  }
-  c.restore();
-  rr(ix,iy,iw,iw,26);c.lineWidth=5;c.strokeStyle=INK;c.stroke();
-  /* 名字 + 荧光笔 */
-  f(56,900);c.textAlign='center';
-  const nw=c.measureText(p.name).width;
-  c.fillStyle=HL;c.fillRect(W/2-nw/2-14,480,nw+28,32);
-  c.fillStyle=INK;c.fillText(p.name,W/2,506);
-  f(19,700,MONO);c.fillStyle='rgba(38,34,27,.6)';
-  c.fillText(p.hidden?('HIDDEN · '+p.code.replace('X_','')):p.code.split('').join(' · '),W/2,544);
-  /* tagline 虚线红框 */
-  f(24,700);
-  const tl=_wrap(c,'“'+p.tag+'”',510,2);
-  const tlh=tl.length*38+28;
-  c.save();c.setLineDash([10,7]);c.strokeStyle=RED;c.lineWidth=3;rr(85,568,W-170,tlh,16);c.stroke();c.restore();
-  c.fillStyle=INK;
-  tl.forEach((ln,i)=>c.fillText(ln,W/2,608+i*38));
-  let y=568+tlh+58;
-  /* 分数 + 红圈 */
-  f(26,900);c.textAlign='left';c.fillStyle=INK;c.fillText(JB_WORD,70,y+12);
-  f(78,800,MONO);c.textAlign='right';c.fillStyle=RED;
-  const numT=S.jb+'%';c.fillText(numT,W-84,y+26);
-  const numW=c.measureText(numT).width;
-  c.save();c.strokeStyle=RED;c.lineWidth=4;c.beginPath();
-  c.ellipse(W-84-numW/2,y-2,numW/2+24,52,-.06,0,Math.PI*2);c.stroke();c.restore();
-  y+=82;
-  f(24,700);c.textAlign='left';c.fillStyle=INK;
-  c.fillText('换算离谱距离：',70,y);
-  const kmX=70+c.measureText('换算离谱距离：').width;
-  f(28,900);c.fillStyle=RED;c.fillText(S.km,kmX,y);
-  y+=52;
-  /* 批阅 */
-  c.save();c.translate(70,y);c.rotate(-.03);
-  f(30,900);c.fillStyle=RED;
-  const gt='阅：'+grade(S.jb,p.code);
-  c.fillText(gt,0,0);
-  c.strokeStyle=RED;c.lineWidth=4;c.beginPath();c.moveTo(0,10);c.lineTo(c.measureText(gt).width,10);c.stroke();
-  c.restore();
-  y+=46;
-  c.save();c.setLineDash([12,8]);c.strokeStyle='rgba(38,34,27,.3)';c.lineWidth=2.5;
-  c.beginPath();c.moveTo(62,y);c.lineTo(W-62,y);c.stroke();c.restore();
-  y+=36;
-  /* 二维码 + 引导 */
-  const link=shareLink('qr'),qr=qrMake(link),qs=190,qx=76,qy=y;
-  if(qr){
-    rr(qx-12,qy-12,qs+24,qs+24,14);c.fillStyle='#fff';c.fill();c.lineWidth=4;c.strokeStyle=INK;c.stroke();
-    const m=qs/qr.size;c.fillStyle=INK;
-    for(let yy=0;yy<qr.size;yy++)for(let xx=0;xx<qr.size;xx++)
-      if(qr.get(xx,yy))c.fillRect(qx+xx*m,qy+yy*m,m+.4,m+.4);
-  }
-  const tx=qx+qs+42;
-  f(30,900);c.fillStyle=INK;c.fillText('扫码测你的 JBTI',tx,qy+46);
-  f(21,700);c.fillStyle='rgba(38,34,27,.85)';
-  c.fillText('3分钟 · 16+2种求职人格',tx,qy+90);
-  c.fillText('JB是Job，别想歪。',tx,qy+124);
-  f(14,700,MONO);c.fillStyle='rgba(38,34,27,.55)';
-  _wrap(c,link,W-tx-70,2).forEach((ln,i)=>c.fillText(ln,tx,qy+160+i*22));
-  y=qy+qs+48;
-  /* 底部话题 */
-  f(19,800,MONO);c.textAlign='center';
-  const ft='#JBTI# 我已离谱 '+S.km+'，你呢';
-  const fw=c.measureText(ft).width;
-  c.fillStyle=HL;c.fillRect(W/2-fw/2-12,y-21,fw+24,30);
-  c.fillStyle=INK;c.fillText(ft,W/2,y+1);
-  /* 红笔批注 + 确诊章（压在最上层）*/
-  c.save();c.translate(76,178);c.rotate(-.24);
-  f(28,900);c.fillStyle=RED;c.textAlign='left';c.fillText('离谱！',0,0);c.restore();
-  c.save();c.translate(W-136,224);c.rotate(.21);c.globalAlpha=.9;
-  c.strokeStyle=RED;c.lineWidth=4;
-  c.beginPath();c.arc(0,0,62,0,Math.PI*2);c.stroke();
-  c.lineWidth=2.5;c.beginPath();c.arc(0,0,54,0,Math.PI*2);c.stroke();
-  c.fillStyle=RED;c.textAlign='center';
-  f(34,900);c.fillText('确诊',0,6);
-  f(11,700,MONO);c.fillText('JBTI CERTIFIED',0,30);
-  c.restore();
-  /* 出图 */
-  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-  if(!blob)throw new Error('toBlob failed');
-  shareState.blob=blob;
-  shareState.url=URL.createObjectURL(blob);
-}
-
 /* --- 分享交互 --- */
 let toastTimer;
 function toast(msg){
@@ -1798,44 +1515,6 @@ async function copyText(t){
     ta.remove();return ok;
   }
 }
-async function copyFor(k){
-  const ok=await copyText(shareTexts()[k]);
-  const tips={
-    xhs:'小红书文案已复制 ✓\n长按保存图片 → 去小红书发笔记，文案直接粘贴',
-    wx:'转发文案已复制 ✓\n长按保存图片 → 微信发给好友 / 朋友圈',
-    dy:'抖音文案已复制 ✓\n长按保存图片 → 抖音发图文，文案直接粘贴'
-  };
-  toast(ok?tips[k]:'复制失败了，长按图片先存图吧');
-}
-async function openShare(k){
-  if(!S.persona)return;
-  if(k&&k!=='sys')copyFor(k);          /* 先复制，保住用户手势 */
-  try{
-    await buildCard();
-    $('share-img').src=shareState.url;
-  }catch(e){
-    toast('卡片生成失败，直接截图这份报告也行');return;
-  }
-  $('share-mask').classList.add('on');
-  if(k==='sys')sysShare();
-}
-function closeShare(){$('share-mask').classList.remove('on')}
-async function sysShare(){
-  try{await buildCard()}catch(e){}
-  const t=shareTexts().sys;
-  if(shareState.blob&&navigator.canShare){
-    const file=new File([shareState.blob],'jbti.png',{type:'image/png'});
-    if(navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:'JBTI',text:t});return}
-      catch(e){if(e&&e.name==='AbortError')return}
-    }
-  }
-  if(navigator.share){
-    try{await navigator.share({title:'JBTI',text:t,url:shareLink()});return}
-    catch(e){if(e&&e.name==='AbortError')return}
-  }
-  toast((await copyText(t))?'分享文案已复制 ✓ 粘贴给朋友吧':'复制失败，请手动复制链接');
-}
 function saveCard(){
   if(!shareState.url)return;
   const a=document.createElement('a');
@@ -1845,27 +1524,37 @@ function saveCard(){
 }
 
 /* ============ 工具包 / 弹窗 / 重测 / 图鉴 ============ */
-const TOOL_META={jobs:['对谱岗位推荐','按你的人格捞岗位，进潜历免费用。'],ddl:['Deadline 追踪器','秋招due一个不漏，进潜历免费用。'],ats:['ATS 雷点检测','30秒查出简历为什么已读不回。']};
-function openTool(k){
-  const link=CONFIG.TOOL_LINKS[k];
-  if(link){ location.href=link; return; }
-  $('modal-title').textContent=TOOL_META[k][0];
-  $('modal-desc').textContent=TOOL_META[k][1]+' 扫码或搜索小程序「潜历」。';
-  $('modal-mask').classList.add('on');
-}
 function closeModal(){$('modal-mask').classList.remove('on')}
-function restart(){ location.reload() }
+
 /* debug 句柄（不影响线上）*/
 window.__JBTI__={S,QUESTIONS,PERSONAS,compute,grade,letters,matchCard,AI_STATUS,duoScore,duoEnc,duoDec};
 
-function openGallery(){
-  /* 简易图鉴：弹窗轮播人格名，正式版可拆独立页 */
-  const list=Object.values(PERSONAS).filter(p=>!p.hidden).map(p=>p.name).join(' · ');
-  $('modal-title').textContent='16 种求职人格';
-  $('modal-desc').textContent=list+'（还有 2 种隐藏人格，触发条件保密）';
-  $('modal-mask').classList.add('on');
-}
+/* ============ 桌面端键盘作答 ============ */
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  const tag=(document.activeElement&&document.activeElement.tagName)||'';
+  if(/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+  if($('share-mask').classList.contains('on')||$('modal-mask').classList.contains('on')) return;
+  if(!$('s-question').classList.contains('on')) return;
+  const k=e.key.toLowerCase();
+  let i=-1;
+  if(k.length===1&&k>='a'&&k<='e') i=k.charCodeAt(0)-97;
+  else if(/^[1-5]$/.test(e.key)) i=+e.key-1;
+  if(i>=0){
+    const btns=document.querySelectorAll('#q-opts .opt');
+    if(btns[i]){ btns[i].click(); e.preventDefault(); }
+  }
+  else if(e.key==='ArrowLeft'||e.key==='Left'){ prevQ(); }
+  else if(e.key==='ArrowRight'||e.key==='Right'){ nextQ(); }
+});
+/* 输入框回车 = 交卷 */
+$('dream-input').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submitDream(); } });
+$('probe-input').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submitProbe(false); } });
+
+
 
 </script>
+<script src="persona-cards.js"></script>
+<script src="experience.js"></script>
 </body>
 </html>

@@ -27,3 +27,31 @@ CREATE TABLE IF NOT EXISTS pain_points (
 
 CREATE INDEX IF NOT EXISTS idx_pp_label ON pain_points(dream_label);
 CREATE INDEX IF NOT EXISTS idx_pp_ts ON pain_points(ts);
+
+-- V2: opaque invite IDs; private owner/participant keys are stored only as hashes.
+CREATE TABLE IF NOT EXISTS social_rooms (
+  id TEXT PRIMARY KEY,
+  owner_hash TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK(kind IN ('duo','proof')),
+  profile TEXT NOT NULL,
+  headline TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_social_expiry ON social_rooms(expires_at);
+CREATE TABLE IF NOT EXISTS social_entries (
+  room_id TEXT NOT NULL REFERENCES social_rooms(id) ON DELETE CASCADE,
+  actor_hash TEXT NOT NULL,
+  profile TEXT,
+  reaction TEXT CHECK(reaction IN ('accurate','kind','unfair')),
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY(room_id, actor_hash)
+);
+
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts TEXT DEFAULT (datetime('now')),
+  sid TEXT, vid TEXT, seq INTEGER, t INTEGER, ev TEXT, p TEXT, region TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_ev_vid ON events(vid);
+CREATE INDEX IF NOT EXISTS idx_ev_name ON events(ev, ts);

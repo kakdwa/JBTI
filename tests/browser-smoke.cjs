@@ -1,0 +1,187 @@
+/* Run with a local Playwright installation and `node scripts/dev-server.mjs` running. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const base = process.env.JBTI_TEST_URL || 'http://127.0.0.1:8765';
+const errors = [];
+async function quiz(p, choice = 'match') {
+  await p.locator('#start-btn').click();
+  for (let i = 0; i < 15; i++) {
+    await p.waitForFunction(n => document.getElementById('q-no').textContent === String(n), i + 1);
+    const opt = i === 12 ? 1 : i === 14 ? (choice === 'odyssey' ? 1 : 3) : i === 4 && choice === 'radar' ? 2 : 0;
+    await p.locator('#q-opts .opt').nth(opt).click();
+    await p.waitForTimeout(170);
+  }
+  if(choice==='match'){
+    await p.locator('#dream-chips').getByRole('button',{name:'还没想好'}).click();
+    await p.locator('#s-result.on').waitFor();
+    assert.equal(await p.locator('.score-block').isVisible(),false);
+    await p.reload();
+    await p.locator('#resume-btn').click();
+    await p.getByRole('button',{name:'想好了，选个岗位再算'}).click();
+  }
+  await p.locator('#dream-input').fill('软件开发');
+  await p.getByRole('button', { name: '揭晓我的求职人格' }).click();
+  await p.locator('#s-result.on').waitFor();
+  await p.getByRole('button',{name:'说真的，我找工作最容易卡在哪？'}).click();
+  await p.locator('#probe-chips .chip').first().click();
+  await p.locator('#probe-input').fill('不要出现在分享卡上的私密顾虑');
+  await p.getByRole('button', { name: '看我的求职建议', exact: true }).click();
+  await p.locator('#s-result.on').waitFor();
+  await p.waitForFunction(() => window.__JBTI__.getReport()?.mode === 'local');
+}
+(async () => {
+  const browser = await chromium.launch({ headless: true, channel: process.env.JBTI_BROWSER || 'chrome' });
+  try {
+    const a = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const b = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    for (const ctx of [a, b]) {
+      await ctx.addInitScript(() => { Object.defineProperty(navigator, 'share', { value: undefined }); });
+      ctx.on('page', p => p.on('pageerror', e => errors.push(e.message)));
+    }
+    const pa = await a.newPage(); await pa.goto(base);
+    assert.equal(await pa.locator('button.album-tile').count(),16);
+    assert.equal(await pa.locator('.sealed').count(),2);
+    await pa.locator('button.album-tile').first().click();
+    await pa.getByText('测测我是不是这款').waitFor();
+    await pa.keyboard.press('Escape');
+    await quiz(pa);
+    assert.equal(await pa.evaluate(() => __JBTI__.getReport().route), 'match');
+    const evidence=await pa.locator('#receipt-answer').innerText();
+    assert.ok(await pa.evaluate(t=>__JBTI__.QUESTIONS.some((q,i)=>q.o[__JBTI__.S.ans[i]].t===t),evidence));
+    assert.equal(await pa.locator('#friend-verdict').isVisible(),false);
+    assert.equal(await pa.locator('#answer-evidence li').count(), 2);
+    assert.match(await pa.locator('#score-explain').innerText(), /浓度越高，越接近梦想工作/);
+    assert.match(await pa.locator('.roast-sign').innerText(), /JB测试官/);
+    const scoring = await pa.evaluate(() => ({jb:__JBTI__.S.jb,km:__JBTI__.S.km,expected:__JBTI__.core.distance(__JBTI__.S.jb),high:__JBTI__.grade(90,'GMSI'),low:__JBTI__.grade(10,'GMSI')}));
+    assert.equal(scoring.km,scoring.expected);
+    assert.equal(scoring.high,'还在谱上（稀有）');assert.equal(scoring.low,'离谱到家了');
+    assert.equal(await pa.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await pa.screenshot({ path: '/private/tmp/jbti-result-mobile.png', fullPage: true });
+    await pa.locator('details.combo summary').click();
+    await pa.getByLabel('我的 MBTI').selectOption('INTJ');
+    await pa.getByLabel('我的星座').selectOption('双鱼');
+    await pa.getByText('听听我的内心戏').click();
+    assert.match(await pa.locator('#combo-out').innerText(), /INTJ × 双鱼座[\s\S]*你在第/);
+    await pa.locator('details.combo summary').click();
+    await pa.locator('#action-cta').click();
+    assert.match(await pa.locator('#modal-desc').innerText(), /还没接通/);
+    await pa.keyboard.press('Escape');
+    await pa.locator('.share-zone>.cta').click();
+    await pa.locator('#share-mask.on').waitFor();
+    assert.match(await pa.locator('#share-img').getAttribute('src'), /^blob:/);
+    assert.ok(await pa.locator('#share-img').evaluate(img => img.complete && img.naturalWidth === 1500));
+    await pa.locator('#share-img').screenshot({ path: '/private/tmp/jbti-card.png' });
+    await pa.screenshot({ path: '/private/tmp/jbti-share.png' });
+    await pa.keyboard.press('Escape');
+    await pa.getByRole('button', { name: '查查我的 offer 对家 ↗', exact: true }).click();
+    await pa.locator('#modal-note input').waitFor();
+    const invite = await pa.locator('#modal-note input').inputValue();
+    assert.match(invite, /invite=/); assert.ok(!invite.includes('duo='));
+    await pa.keyboard.press('Escape');
+    const pb = await b.newPage(); await pb.goto(invite); await pb.locator('#invite-panel h3').waitFor();
+    await quiz(pb, 'radar'); await pb.waitForTimeout(300);
+    assert.match(await pb.locator('#duo-card-sub').innerText(), /报告已保存/);
+    await pa.getByRole('button', { name: '刷新回音', exact: true }).click();
+    await pa.getByRole('button', { name: '查看双人判词', exact: true }).first().click();
+    assert.equal(await pa.locator('#duo-title').innerText(), await pb.locator('#duo-title').innerText());
+    await pa.locator('#share-duo').click(); await pa.locator('#share-mask.on').waitFor();
+    await pa.keyboard.press('Escape');
+    // Both refresh persistence and one-click use of saved results.
+    await pb.reload(); await pb.getByRole('button', { name: '用上次结果直接接受调查' }).click();
+    await pb.locator('#s-result.on').waitFor(); assert.equal(await pb.locator('#answer-evidence li').count(), 2);
+    await pa.getByRole('button', { name: '问问朋友，我真这样吗？' }).click();
+    await pa.locator('#modal-note input').waitFor(); const proof = await pa.locator('#modal-note input').inputValue(); await pa.keyboard.press('Escape');
+    await pb.goto(proof);
+    const picks=pb.locator('#invite-panel > .vote-options button');
+    assert.equal(await picks.count(),3);
+    await pb.screenshot({ path: '/private/tmp/jbti-v3-friend.png' });
+    await pb.getByLabel('你的昵称').fill('阿杰');
+    await picks.nth(1).click();
+    await pb.getByText(/回音已送到/).waitFor();
+    await pa.getByRole('button', { name: '刷新回音', exact: true }).click();
+    const echoes=pa.locator('#friend-verdict');
+    await echoes.getByText(/阿杰觉得我像/).waitFor();
+    assert.equal(await echoes.locator('q').textContent(),await picks.nth(1).locator('span').textContent());
+    // Capture the literal text rendered onto the public PNG, independently of share captions.
+    await pa.evaluate(()=>{
+      const draw=CanvasRenderingContext2D.prototype.fillText;
+      window.drawn=[];
+      CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.drawn.push(text);return draw.call(this,text,...args)};
+    });
+    await pa.evaluate(()=>window.scrollTo(0,0));
+    await pa.screenshot({path:'/private/tmp/jbti-echo-live.png'});
+    await pa.evaluate(()=>window.drawn=[]);
+    await echoes.getByRole('button',{name:/晒这条分歧/}).click();
+    await pa.locator('#share-mask.on').waitFor();
+    const toggle=pa.getByLabel('在卡上显示朋友昵称「阿杰」');
+    assert.equal(await toggle.isChecked(),false);
+    for(const named of [false,true,false]){
+      if(await toggle.isChecked()!==named){
+        await pa.evaluate(()=>window.drawn=[]);
+        await toggle.setChecked(named);
+        await pa.waitForFunction(()=>!document.getElementById('echo-name-check').disabled);
+      }
+      const payload=await pa.evaluate(()=>({ink:window.drawn.join(''),copy:Object.values(shareTexts()).join(' ')}));
+      for(const text of Object.values(payload)){
+        assert.equal(text.includes('阿杰'),named);
+        assert.ok(!text.includes(evidence)&&!text.includes('私密顾虑'));
+      }
+      assert.ok(payload.ink.includes(await echoes.locator('q').textContent()));
+    }
+    await pa.locator('#share-img').screenshot({path:'/private/tmp/jbti-echo-public.png'});
+    await pa.keyboard.press('Escape');
+    await pa.locator('.result-actions').getByText('晒我的结果卡').click();
+    await pa.locator('#share-mask.on').waitFor();
+    assert.ok(!(await pa.evaluate(()=>shareTexts().sys)).includes('阿杰'));
+    await pa.keyboard.press('Escape');
+    await pb.getByRole('button',{name:'看我的上次结果'}).click();
+    await pb.getByRole('button',{name:'把我的人格也告诉 TA'}).click();
+    await pb.getByText('我的人格已送回').waitFor();
+    await pa.getByRole('button', { name: '刷新回音', exact: true }).click();
+    await pa.getByText(/后来 TA 测出了/).waitFor();
+    await pa.reload(); await pa.locator('#resume-btn').click(); await pa.locator('#s-result.on').waitFor();
+    await echoes.getByText(/阿杰觉得我像/).waitFor();
+    await pb.goto(proof);
+    await picks.first().click();
+    await pb.getByText(/回音已送到/).waitFor();
+    await pa.getByRole('button',{name:'刷新回音',exact:true}).click();
+    await echoes.getByRole('button',{name:/晒这份默契/}).waitFor();
+    assert.equal(await echoes.locator('article').count(),1);
+    await pa.setViewportSize({ width: 1440, height: 1000 });
+    await pa.screenshot({ path: '/private/tmp/jbti-result-desktop.png', fullPage: true });
+    assert.equal(await pa.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    // An unavailable social backend must give a working legacy link and an honest limitation.
+    await pa.locator('#duo-nick').fill('备用测试');
+    await pa.route('**/social/create', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"unavailable"}' }));
+    await pa.getByRole('button', { name: '查查我的 offer 对家 ↗', exact: true }).click();
+    await pa.locator('#modal-note input').waitFor();
+    assert.match(await pa.locator('#modal-note input').inputValue(), /duo=/);
+    assert.match(await pa.locator('#modal-note').innerText(), /无法保存邀请/);
+    await pa.keyboard.press('Escape');
+    // Reports saved before report IDs existed still display their original wording and matching votes.
+    await pa.evaluate(()=>{
+      const saved=JSON.parse(localStorage.getItem('jbti_report_v2'));
+      delete saved.reportId;saved.qv=2;
+      localStorage.setItem('jbti_report_v2',JSON.stringify(saved));
+      const rooms=JSON.parse(localStorage.getItem('jbti_rooms_v2'));
+      for(const room of rooms)delete room.reportId;
+      localStorage.setItem('jbti_rooms_v2',JSON.stringify(rooms));
+    });
+    await pa.reload();await pa.locator('#resume-btn').click();
+    await echoes.getByRole('button',{name:/晒这份默契/}).waitFor();
+    const oldQuote=await pa.locator('#receipt-answer').textContent();
+    assert.ok(await pa.evaluate(text=>JBTIQuestions.forVersion(2).some((q,i)=>q.o[__JBTI__.S.ans[i]].t===text),oldQuote));
+    assert.notEqual(oldQuote,evidence);
+    // Malformed caches and expired invites are recoverable without a script crash.
+    const pc = await b.newPage();
+    await pc.addInitScript(() => localStorage.setItem('jbti_report_v2', '{"qv":2,"answers":[]}'));
+    await pc.goto(base + '?invite=' + '0'.repeat(32));
+    await pc.getByText('这份邀请暂时打不开').waitFor();
+    assert.equal(await pc.locator('#start-btn').isEnabled(), true);
+    assert.equal(await pc.locator('#resume-btn').isVisible(), false);
+    await pa.setViewportSize({ width: 320, height: 740 });
+    assert.equal(await pa.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    assert.deepEqual(errors, []);
+    console.log('PASS: quiz, local insight, action placeholder, image, two-browser rivalry, persistence, friend reactions, 320/390/1440 layouts');
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exit(1); });
