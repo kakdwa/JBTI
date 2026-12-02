@@ -62,9 +62,10 @@
     advice.hidden=false;adviceButton.hidden=true;
     advice.scrollIntoView({block:'start'});
   }
-  const details=node('details','report-details');details.append(node('summary','','展开人格判词、四轴与症状'));
-  ['.verdict','.axes','.sym'].forEach(sel=>details.append(document.querySelector(sel)));
+  const details=node('details','report-details');details.append(node('summary','','展开人格判词与症状'));
+  ['.verdict','.sym'].forEach(sel=>details.append(document.querySelector(sel)));
   body.append(details);
+  document.querySelector('.rarity').after(document.querySelector('.axes'));
   body.querySelectorAll('hr.dashline').forEach(el=>el.remove());
   ['说中了','不太像我'].forEach((label,i)=>$('report-feedback').append(btn(label,()=>{
     track('report_feedback',{value:i?'miss':'hit'});$('report-feedback').replaceChildren(node('p','privacy-note',i?'收到。情境题只能提供线索，你可以选择更贴近当前需要的下一步。':'收到，JB测试官这次没白看答案。'));
@@ -82,7 +83,7 @@
   }
   function previewPersona(code){
     track('gallery_open');
-    setModal(PERSONAS[code].name,cards[code][0]);
+    setModal(PERSONAS[code].name+' · '+PERSONAS[code].en,cards[code][0]);
     $('modal-note').append(cardArt(code),btn('测测我是不是这款',()=>{closeModal();startTest()},'cta'));
   }
   for(const code of Object.keys(cards)){
@@ -94,7 +95,7 @@
       back.append(node('span','mystery-mark','?'));
       tile.append(back,node('b','','隐藏人格'));
     }else tile.append(cardArt(code),node('b','',persona.name));
-    if(!persona.hidden)tile.append(node('small','tile-code',code));
+    if(!persona.hidden)tile.append(node('i','tile-alias',persona.en),node('small','tile-code',code));
     $('persona-grid').append(tile);
   }
   $('stage-chips').addEventListener('click',e=>{if(e.target.classList.contains('chip'))track('stage_pick',{stage:e.target.textContent})});
@@ -252,7 +253,12 @@
   function legacyReportId(code){return 'legacy-'+code}
   function belongsToReport(room){return (room.reportId||legacyReportId(room.profile?.p))===reportId}
   function persistRooms(){save(ROOMS,owned.slice(-12))}
-  function roomLink(id,kind){const u=new URL(CONFIG.SHARE_URL||location.href);u.search='';u.hash='';u.searchParams.set('invite',id);u.searchParams.set('src',kind==='proof'?'proof':'duo');return u.href}
+  function roomLink(id,kind,code){
+    const u=new URL(personalLink(kind));
+    u.searchParams.set('invite',id);
+    u.searchParams.set('card',code);
+    return u.href;
+  }
   function personalLink(src='qr'){const u=new URL(CONFIG.SHARE_URL||location.href);u.search='';u.hash='';u.searchParams.set('src',src);return u.href}
   function manualCardLink(code){
     const url=new URL(personalLink('card'));
@@ -275,7 +281,7 @@
     if(!report)return;
     const control=document.activeElement;if(control?.tagName==='BUTTON')control.disabled=true;
     try{
-      const room=await ensureRoom(kind),link=roomLink(room.id,kind);
+      const room=await ensureRoom(kind),link=roomLink(room.id,kind,room.profile.p);
       const text=kind==='duo'?'我对我们的求职友谊产生了一点怀疑。查查你是不是我的 offer 对家：':'我是「'+S.persona.name+'」。'+room.headline+' 你觉得我真这样吗？';
       await showLinkShare(text,link,kind);
       track(kind==='duo'?'duo_invite':'share_open',kind==='duo'?{mode:'link'}:{plat:'proof'});
@@ -353,7 +359,7 @@
       node('q','echo-quote',cards[vote][1]));
     if(actual&&PERSONAS[actual])article.append(node('p','reply-reveal','后来 TA 测出了「'+PERSONAS[actual].name+'」。'));
     const share=btn(same?'晒这份默契 ↗':'晒这条分歧 ↗',()=>{
-      echoShare={host,vote,nick,name:'朋友',url:roomLink(reply.roomId,'proof')};
+      echoShare={host,vote,nick,name:'朋友',url:roomLink(reply.roomId,'proof',host)};
       $('echo-name-check').checked=false;
       shareMode='echo';resetCard();openShare('echo');
     });
@@ -419,26 +425,34 @@
       return;
     }
     if(!inviteId){if(DUO_PARTNER){$('start-btn').textContent='接受调查，测测我俩';$('duo-banner').textContent='你的朋友对你们的求职友谊产生了怀疑。';if(saved&&!params.has('fresh'))addSavedInviteButton();else if(params.has('fresh'))$('resume-btn').hidden=true;}return}
-    const panel=$('invite-panel');panel.hidden=false;panel.textContent='正在拆开朋友的调查邀请…';$('start-btn').disabled=true;
+    const panel=$('invite-panel');panel.hidden=false;panel.replaceChildren();
+    if(Object.hasOwn(cards,cardCode))panel.append(senderCard(cardCode,cards[cardCode][0]));
+    panel.append(node('p','','正在拆开朋友的调查邀请…'));$('start-btn').disabled=true;
     try{
       const data=await apiPost('/social/read',{id:inviteId},10000);invite=data;panel.replaceChildren();track('invite_open',{kind:data.kind,id:data.id});
       // The owner can open their own link to inspect replies without responding to themselves.
       if(owned.some(r=>r.id===data.id)){
-        panel.append(node('h3','','这是你发出的邀请'),node('p','','回到自己的报告，查看朋友的回音。'));
+        panel.append(senderCard(data.host.p,data.headline),node('h3','','这是你发出的邀请'),node('p','','回到自己的报告，查看朋友的回音。'));
         if(saved)panel.append(btn('回到我的报告',restoreReport,'cta blue'));
         return;
       }
-      panel.append(node('h3','',data.kind==='duo'?`${data.host.n} 对这段求职友谊产生了怀疑。`:'朋友验货：JB测试官说准了吗？'),node('p','',data.headline));
       if(data.kind==='duo'){
+        panel.append(senderCard(data.host.p,data.headline),node('h3','',`${data.host.n} 对这段求职友谊产生了怀疑。`));
         DUO_PARTNER=data.host;$('start-btn').textContent='接受调查，测测我俩';
         panel.append(node('p','privacy-note','接受调查后，双方可看到人格、职业大类、四轴倾向与双人判词。不会展示原始答案或自由填写的顾虑。'));
         if(saved)addSavedInviteButton();
       }else{
-        panel.replaceChildren();
         renderProofInvite(panel,data);
-
       }
-    }catch{invalidInvite=true;panel.replaceChildren(node('h3','','这份邀请暂时打不开'),node('p','','可能已过期，或网络没有连上。可以重试，也可以直接测自己。'),btn('重新读取邀请',initInvite));}
+    }catch{
+      invalidInvite=true;panel.replaceChildren();
+      if(Object.hasOwn(cards,cardCode)){
+        renderProofInvite(panel,{host:{p:cardCode},headline:cards[cardCode][0]});
+        panel.append(node('p','privacy-note','暂时读不到在线邀请。你可以把评价复制回聊天。'),btn('重试在线邀请',initInvite));
+      }else{
+        panel.append(node('h3','','这份邀请暂时打不开'),node('p','','可能已过期，或网络没有连上。可以重试，也可以直接测自己。'),btn('重新读取邀请',initInvite));
+      }
+    }
     finally{$('start-btn').disabled=false}
   }
   let currentVote;
@@ -447,14 +461,17 @@
     currentVote={...readVote(),...update};
     save('jbti_vote_'+inviteId,currentVote);
   }
+  function senderCard(code,headline){
+    const hero=node('div','friend-card'),caption=node('div','');
+    caption.append(node('small','','分享者的求职人格'),node('h3','',PERSONAS[code].name),node('i','tile-alias',PERSONAS[code].en),node('p','',headline));
+    hero.append(cardArt(code),caption);
+    return hero;
+  }
   function renderProofInvite(panel,data){
     const hostCode=data.host.p;
     const manual=!data.id;
     const receipt=manual?{}:readVote();
-    const hero=node('div','friend-card');
-    const caption=node('div','');
-    caption.append(node('small','','朋友晒出的求职人格'),node('h3','',PERSONAS[hostCode].name),node('p','',data.headline));
-    hero.append(cardArt(hostCode),caption);
+    const hero=senderCard(hostCode,data.headline);
     const nick=node('input','duo-nick');nick.placeholder='留个昵称（选填）';nick.maxLength=8;nick.value=receipt.nick||'';nick.setAttribute('aria-label','你的昵称');
     const picks=node('div','vote-options'),more=node('details','other-actions'),others=node('div','vote-options');
     more.append(node('summary','','都不像？看看其他人格'),others);
@@ -491,7 +508,7 @@
       (selected.includes(code)?picks:others).append(button);
     }
     const play=btn('我也测一个 ↗',startTest,'text-action');
-    caption.append(play);
+    hero.lastElementChild.append(play);
     panel.append(hero,node('h3','','按你对我的了解，哪个更像我？'));
     if(!manual)panel.append(nick);
     panel.append(picks,more,message);
@@ -573,7 +590,7 @@
         const im=await portraitForCard(p.code);
         if(im)c.drawImage(im,-91,-91,182,182);else{font(76);c.fillText(p.emoji,-48,30)}
         c.restore();
-        c.fillStyle='#ffdb53';font(18);c.fillText(p.hidden?'图鉴隐藏款':p.code,287,252);
+        c.fillStyle='#ffdb53';font(18);c.fillText(p.en+'  /  '+(p.hidden?'隐藏款':p.code),287,252);
         c.fillStyle='#fff9e8';wrap(p.name,284,308,408,40,2);
         font(20);c.fillText(S.jb===null?'理想工作待定':`${JB_WORD} ${S.jb}/100`,287,376);
         font(16,600);c.fillText(S.jb===null?'先领人格卡，想好岗位再看分。':'分越高，求职方式越贴近目标。',287,404);
@@ -589,7 +606,7 @@
   };
   function shareLink(mode=shareMode,echo=echoShare){
     if(mode==='echo')return echo.url;
-    return mode==='personal'&&publicCardURL||personalLink();
+    return (mode==='personal' && publicCardURL) || manualCardLink(S.persona.code);
   }
   shareTexts=()=>{
     if(shareMode==='echo'){
@@ -599,9 +616,9 @@
     }
     const pair=shareMode==='duo'&&duoView;
     const line=pair?pair.result.shareline:cards[S.persona.code][0];
-    const title=pair?'我俩的 offer 对家调查':'我的求职人格是「'+S.persona.name+'」';
-    return {xhs:title+'。'+line+' 你们都测到哪一款？',wx:line+' 你觉得像我吗？ '+(!pair&&publicCardURL||personalLink('wx')),
-      dy:title+'。先猜猜你是哪种，再来揭晓。 '+line,sys:title+'。'+line+' '+(!pair&&publicCardURL||personalLink('sys'))};
+    const title=pair?'我俩的 offer 对家调查':'我的求职人格是「'+S.persona.name+' · '+S.persona.en+'」';
+    return {xhs:title+'。'+line+' 你们都测到哪一款？',wx:title+'。'+line+' 你觉得像我吗？ '+shareLink(),
+      dy:title+'。先猜猜你是哪种，再来揭晓。 '+line,sys:title+'。'+line+' '+shareLink()};
   };
   let sheetRequest=0;
   openShare=async k=>{
@@ -612,7 +629,7 @@
       try{
         const room=await ensureRoom('proof');
         if(request!==sheetRequest)return;
-        publicCardURL=roomLink(room.id,'proof');resetCard();
+        publicCardURL=roomLink(room.id,'proof',room.profile.p);resetCard();
       }catch{
         if(request!==sheetRequest)return;
         publicCardURL=manualCardLink(S.persona.code);resetCard();

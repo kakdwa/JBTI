@@ -67,8 +67,29 @@ async function quiz(p, choice = 'match') {
     await pa.locator('#action-cta').click();
     assert.match(await pa.locator('#modal-desc').innerText(), /还没接通/);
     await pa.keyboard.press('Escape');
+    const hostCode=await pa.evaluate(()=>__JBTI__.S.persona.code);
+    // Even before preparing an online invite, copy and pre-rendered cards need the sender's type.
+    const earlyCopy=await pa.evaluate(()=>shareTexts().wx);
+    assert.equal(new URL(earlyCopy.split(' ').at(-1)).searchParams.get('card'),hostCode);
+    await pa.evaluate(()=>{
+      Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copiedShare=text}}});
+      const encode=qrMake;
+      qrMake=url=>{window.lastQrURL=url;return encode(url)};
+    });
     await pa.locator('.share-zone>.cta').click();
     await pa.locator('#share-mask.on').waitFor();
+    await pa.locator('[data-copy=wx]').click();
+    const wx=await pa.evaluate(()=>window.copiedShare);
+    const recipientURL=new URL(wx.split(' ').at(-1));
+    assert.equal(recipientURL.searchParams.get('card'),hostCode);
+    assert.ok(recipientURL.searchParams.get('invite'));
+    assert.equal(await pa.evaluate(()=>window.lastQrURL),recipientURL.href);
+    const recipient=await b.newPage();
+    await recipient.route('**/social/read',r=>r.abort());
+    await recipient.goto(recipientURL.href);
+    await recipient.locator('.friend-card').getByRole('heading',{name:await pa.locator('#p-name').innerText(),exact:true}).waitFor();
+    await recipient.getByRole('button',{name:'重试在线邀请'}).waitFor();
+    await recipient.close();
     assert.match(await pa.locator('#share-img').getAttribute('src'), /^blob:/);
     assert.ok(await pa.locator('#share-img').evaluate(img => img.complete && img.naturalWidth === 1500));
     await pa.locator('#share-img').screenshot({ path: '/private/tmp/jbti-card.png' });
@@ -79,7 +100,7 @@ async function quiz(p, choice = 'match') {
     const invite = await pa.locator('#modal-note input').inputValue();
     assert.match(invite, /invite=/); assert.ok(!invite.includes('duo='));
     await pa.keyboard.press('Escape');
-    const pb = await b.newPage(); await pb.goto(invite); await pb.locator('#invite-panel h3').waitFor();
+    const pb = await b.newPage(); await pb.goto(invite); await pb.locator('#invite-panel > h3').waitFor();
     await quiz(pb, 'radar'); await pb.waitForTimeout(300);
     assert.match(await pb.locator('#duo-card-sub').innerText(), /报告已保存/);
     await pa.getByRole('button', { name: '刷新回音', exact: true }).click();

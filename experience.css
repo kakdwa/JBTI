@@ -241,3 +241,57 @@ button.album-tile:active,.vote-option:active{transform:scale(.975)}
 .friend-verdict details .echo-entry{margin:12px 0}
 .echo-nick-choice{background:var(--paper);padding:8px 12px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--ink)}
 .echo-nick-choice input{width:19px;height:19px;accent-color:var(--blue)}
+
+/* Ruled notebook paper, a pencil edge and red-ink annotations. */
+:root{
+  --notebook-lines:repeating-linear-gradient(0deg,transparent 0 24px,#7086a72d 24px 25px);
+  --pencil-edge:3px 9px 4px 11px / 9px 4px 11px 3px;
+  --note-hand:"Kaiti SC","STKaiti","KaiTi","Chalkboard SE","Bradley Hand",cursive;
+}
+.album-hero,.question-sheet,.report,.invite-panel{
+  background-color:#fffaf0;
+  background-image:linear-gradient(90deg,transparent 0 9px,#bc45434d 9px 10px,transparent 10px),var(--notebook-lines);
+  border:2px solid #39332c;border-radius:var(--pencil-edge);
+  box-shadow:3px 4px 0 -1px #f4e6c9,4px 5px 0 #817862;
+}
+.album-hero::after{
+  inset:4px 2px 2px 4px;background:none;border:1px solid #5c514454;
+  border-radius:12px 2px 10px 3px / 4px 10px 3px 8px;
+}
+.cover-art::before{
+  inset:11% 0 8%;border:2px solid #51453c;border-radius:49% 56% 39% 55%;
+  background:repeating-linear-gradient(-43deg,transparent 0 6px,#77644656 6px 7px);
+  transform:rotate(-12deg);
+}
+.cover-type strong,.album h2,.cover-aside,.axis-guide section h3{font-family:var(--note-hand)}
+.cover-aside{display:inline-block;transform:rotate(-3deg);text-decoration:underline wavy #c7352c;text-underline-offset:4px}
+.album header{border-bottom:2px dashed #655a4b}
+.album-tile:not(.sealed){border:1.5px solid #4b4035;border-radius:var(--pencil-edge);box-shadow:2px 3px 0 #cbbd9e}
+.album-tile:nth-child(3n+1):not(:hover){rotate:-1deg}
+.album-tile:nth-child(3n):not(:hover){rotate:.8deg}
+.album-tile .tile-code{margin-top:auto;padding-top:4px}
+.tile-alias,.persona-alias,.masthead i[lang=en]{font:italic 800 13px/1.25 "Chalkboard SE","Trebuchet MS",sans-serif;letter-spacing:.025em;color:#9d322a;overflow-wrap:anywhere}
+.persona-alias{text-align:center;font-size:20px;transform:rotate(-2deg);margin-bottom:5px}
+.album-tile .tile-alias{font-size:12px}
+#q-opts .opt,.vote-option,.friend-card{border-radius:var(--pencil-edge)}
+#q-opts .opt .k{border-radius:45% 53% 40% 54% / 55% 41% 55% 42%;border-color:#5f5648}
+#q-opts .opt.picked .k{background:var(--red);border-color:#a62c21}
+.album .axis-guide,.axes.axis-guide{margin:22px 0 14px}
+.axis-guide section h3{font-size:18px;color:#8b342a;margin:17px 0 6px}
+.axis-guide .axis-row{align-items:stretch;gap:8px}
+.axis-guide .axis-cell{opacity:1;min-width:0;padding:9px;text-align:left;background:#fffcf6;border:1px solid #aa9a80;border-radius:var(--pencil-edge)}
+.axis-guide .axis-cell.win{background:#fff0ab;border:2px solid #493d30;padding:8px}
+.axis-guide .axis-cell p{font:500 14px/1.65 var(--sans);margin:5px 0 0;color:#493e34}
+.axis-guide .axis-pct{display:inline;font-size:12px;margin-left:6px}
+.friend-card .tile-alias{display:block;margin:2px 0 6px}
+.album-hero,.question-sheet,.report,.invite-panel{background-size:auto,auto}
+.cover-type strong{position:relative;width:fit-content}
+.cover-type strong::after{
+  content:"";position:absolute;left:-2%;right:-5%;bottom:-3px;height:3px;
+  border-bottom:2px solid #4f453b;border-radius:50%;transform:rotate(-2deg);pointer-events:none;
+}
+.album header h2{position:relative;isolation:isolate}
+.album header h2::after{
+  content:"";position:absolute;z-index:-1;inset:58% -5px -1px -3px;transform:rotate(-2deg);
+  background:repeating-linear-gradient(-55deg,#ffd75ba1 0 3px,transparent 3px 4px);
+}
