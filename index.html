@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#fbf5e6">
-<title>JBTI · 职业离谱指数检测</title>
+<title>JBTI · 求职人格测试</title>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="description" content="JB是Job，别想歪。3分钟测出你的求职方案有多离谱。16种求职人格，2种隐藏人格。">
-<meta property="og:title" content="JBTI · 你的求职方案有多JB？">
-<meta property="og:description" content="JB是Job，别想歪。3分钟，16种求职人格。查查你和朋友是求职搭子，还是 offer 对家。">
+<meta name="description" content="15 道求职情境题，测测你找工作时是哪种人，再看看你现在的做法离理想工作有多近。">
+<meta property="og:title" content="JBTI 求职人格测试 · 你找工作时是哪种人？">
+<meta property="og:description" content="15 道情境题，领一张求职人格卡，发给朋友评评像不像你。">
 <meta property="og:type" content="website">
 <style>
 /* ============ TOKENS · 疯批试卷 ============ */
@@ -262,7 +262,8 @@ body{
   transform:rotate(-4deg);opacity:0;animation:circleIn .5s ease 1.3s forwards
 }
 @keyframes circleIn{to{opacity:.9}}
-.score-explain{margin-top:6px;font-size:12px;font-weight:600;opacity:.66;line-height:1.6}
+.score-label small{display:block;margin-top:3px;font-size:12px;font-weight:600;letter-spacing:0}
+.score-explain{margin-top:9px;font-size:14px;color:#514a40;line-height:1.6;overflow-wrap:anywhere}
 .lipu-line{margin-top:8px;font-size:14.5px;font-weight:700}
 .lipu-line b{color:var(--red);font-size:16px}
 .ruler{margin-top:16px;position:relative;height:56px}
@@ -527,7 +528,7 @@ body{
 
 <!-- ================= 监考台（宽屏侧栏）================= -->
 <aside class="rail" aria-hidden="true">
-  <div class="rail-tag"><b><i class="jb-ink">JB</i>TI™</b><span>职业离谱指数检测中心</span></div>
+  <div class="rail-tag"><b><i class="jb-ink">JB</i>TI™</b><span>求职人格测试中心</span></div>
   <div class="rail-card">
     <div class="rail-line">🐋 监考员：JB测试官</div>
     <div class="rail-line">⏱ 全程 3 分钟</div>
@@ -546,11 +547,12 @@ body{
   <header class="album-hero">
     <div class="cover-type">
       <h1><span>JB</span>TI<span class="hero-period">.</span></h1>
-      <strong>JB 是 Job，<br>你别想歪。</strong>
+      <strong>求职人格测试</strong>
+      <span class="cover-aside">JB 是 Job，你别想歪。</span>
     </div>
     <div class="cover-art"><img src="cover-chair.webp" alt="抱着简历、骑办公椅飞奔的求职者" width="800" height="800" fetchpriority="high"></div>
     <div class="cover-ticket">
-      <p>测测你的求职人格，看看你离梦中情岗有多离谱。</p>
+      <p>刷到心动岗位，你会立刻找人内推，还是先收藏到过期？答 15 道这样的题，领你的求职人格卡。</p>
       <div class="album-start">
         <button class="cta" id="start-btn" onclick="startTest()">测测我是哪种 ↗</button>
         <span>约 3 分钟 · 无需注册</span>
@@ -585,7 +587,7 @@ body{
   <div class="masthead"><b><i class="jb-ink">JB</i>TI™</b><span>最后一步 · 交出理想工作</span></div>
   <div style="margin-top:26px">
     <div class="dream-label">明早醒来就收到 offer，你希望是哪份工作？</div>
-    <div class="dream-hint">选一个或自己写，揭晓人格和离谱距离。方向还没定也能看人格。</div>
+    <div class="dream-hint">选一个或自己写，看看你现在的求职方式离这份工作有多近。还没想好？也可以直接领人格卡。</div>
     <input class="dream-input" id="dream-input" maxlength="20" placeholder="例：进红杉做投资 / 当up主 / 考公"
       autocomplete="off" enterkeyhint="done">
     <div class="dream-chips" id="dream-chips"></div>
@@ -660,15 +662,14 @@ body{
 
       <hr class="dashline">
 
-      <div id="undecided-distance" class="score-block-empty" hidden>离谱距离 · 导航正常，目的地随缘。<br><button class="text-action" onclick="renderChips();show('s-dream')">想好了，选个岗位再算</button></div>
+      <div id="undecided-distance" class="score-block-empty" hidden>理想工作还没选，接近度先留白。<br><button class="text-action" onclick="renderChips();show('s-dream')">想好了，选个岗位再算</button></div>
       <div class="score-block">
         <div class="score-row">
-          <span class="score-label">JB 浓度</span>
-          <span class="score-num"><span id="score-jb">0</span><small>%</small></span>
+          <span class="score-label">理想工作接近度<small id="score-alias">外号「JB 浓度」</small></span>
+          <span class="score-num"><span id="score-jb">0</span><small> / 100</small></span>
         </div>
-        <div class="score-explain" id="score-explain">JB=Job。浓度越高，越接近梦想工作，也越不离谱。仅作娱乐参考，不代表录用概率。</div>
-        <div class="lipu-line">换算离谱距离：<b id="score-km">0 米</b></div>
-        <div class="score-explain">📜 是梦想工作，🏃 是你。JB 浓度越高，这段离谱距离越短。</div>
+        <div class="score-explain" id="score-explain">分数越高，你在题里选的做法就越贴近理想工作。</div>
+        <div class="lipu-line">把差距画成一段路：<b id="score-km">0 米</b></div>
         <div class="ruler">
           <span class="ruler-km">单位：离谱公里</span>
           <div class="ruler-track"></div>
@@ -700,7 +701,7 @@ body{
       <button class="plat" onclick="openShare('dy')"><span>🎵</span>抖音</button>
       <button class="plat" onclick="openShare('sys')"><span>📲</span>更多</button>
     </div>
-    <div class="share-sub mono">卡片自带二维码 · <span>我已离谱 <span id="share-km">?</span> · </span> 搭子扫码就能测</div>
+    <div class="share-sub mono">卡片自带二维码 · <span>我离理想工作还有 <span id="share-km">?</span> · </span> 搭子扫码就能测</div>
   </div>
 
   <div class="duo" id="duo-sec">
@@ -815,10 +816,10 @@ const CONFIG = {
   TOOL_LINKS: { radar:'', match:'', odyssey:'', resume:'' }, // 填入潜历的真实 HTTPS 功能入口
   HANDOFF_CONTEXT: false, // 潜历支持 jbti_context 协议后再开启，默认不向外传递偏好
   TRACKING: true,
-  REVIEW_MODE: false,                 // true = 审核版：JB浓度 → 理想工作接近度
+  REVIEW_MODE: false,                 // true = 隐去分数的玩笑别名
   SHARE_URL: ''                       // 分享卡二维码指向的地址，留空 = 当前页面地址
 };
-const JB_WORD = CONFIG.REVIEW_MODE ? '理想工作接近度' : 'JB 浓度';
+const JB_WORD = '理想工作接近度';
 
 /* ============ 题库 · 15题 ============
    axes: G/L 卷躺 · M/P 钱爱 · S/T 群单 · I/O 体制/野
@@ -1232,8 +1233,8 @@ function showResult(){
   $('p-rarity').textContent='娱乐设定';
   $('p-desc').textContent=p.desc;
   $('p-rarelabel').textContent=p.hidden?'隐藏人格':'16 种人格之一';
-  document.querySelector('.score-block .score-label').textContent=JB_WORD;
-  $('score-explain').textContent=(CONFIG.REVIEW_MODE?'':'JB=Job。')+'浓度越高，越接近梦想工作，也越不离谱。仅作娱乐参考，不代表录用概率。';
+  $('score-alias').hidden=CONFIG.REVIEW_MODE;
+  $('score-explain').textContent='你选了「'+S.dream+'」。分数越高，表示你在情境题里选的做法越贴近这个目标。满分 100，仅供娱乐。';
   $('sym-list').innerHTML=p.sym.map(s=>'<div class="sym-item"><span class="dot">▸</span><span>'+s+'</span></div>').join('');
   renderAxes();
   fillTicker('ticker-track2');

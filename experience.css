@@ -96,6 +96,7 @@ details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
 .album-hero h1{width:max-content;margin:0 0 12px -.06em;color:var(--ink);font:1000 clamp(64px,19vw,96px)/.84 var(--display);letter-spacing:-.095em;transform:rotate(-4deg);text-shadow:1.5px 2px 0 #fff4c7}
 .album-hero h1 span:first-child{color:var(--red)}
 .cover-type strong{display:block;font-size:clamp(18px,5.2vw,26px);letter-spacing:-.04em;line-height:1.12;font-weight:900}
+.cover-aside{display:block;margin-top:6px;font-size:13px;font-weight:650;line-height:1.4}
 .cover-art{position:relative;grid-column:2;grid-row:1;min-width:0;align-self:center;aspect-ratio:1;isolation:isolate}
 .cover-art::before{content:"";position:absolute;z-index:-1;inset:5% -4% 2% 1%;border-radius:50%;transform:rotate(-15deg);background:radial-gradient(#2e3990 1.4px,transparent 1.7px) 0 0/4px 4px}
 .cover-art img{position:absolute;inset:-8% auto auto -5%;width:113%;height:113%;object-fit:contain;filter:drop-shadow(2px 3px 0 rgba(37,31,30,.72))}

@@ -50,7 +50,8 @@ async function quiz(p, choice = 'match') {
     assert.ok(await pa.evaluate(t=>__JBTI__.QUESTIONS.some((q,i)=>q.o[__JBTI__.S.ans[i]].t===t),evidence));
     assert.equal(await pa.locator('#friend-verdict').isVisible(),false);
     assert.equal(await pa.locator('#answer-evidence li').count(), 2);
-    assert.match(await pa.locator('#score-explain').innerText(), /浓度越高，越接近梦想工作/);
+    assert.match(await pa.locator('#score-explain').innerText(), /「软件开发」。分数越高，表示你在情境题里选的做法越贴近这个目标/);
+    assert.match(await pa.locator('.score-label').innerText(), /理想工作接近度[\s\S]*JB 浓度/);
     assert.match(await pa.locator('.roast-sign').innerText(), /JB测试官/);
     const scoring = await pa.evaluate(() => ({jb:__JBTI__.S.jb,km:__JBTI__.S.km,expected:__JBTI__.core.distance(__JBTI__.S.jb),high:__JBTI__.grade(90,'GMSI'),low:__JBTI__.grade(10,'GMSI')}));
     assert.equal(scoring.km,scoring.expected);
@@ -172,6 +173,27 @@ async function quiz(p, choice = 'match') {
     const oldQuote=await pa.locator('#receipt-answer').textContent();
     assert.ok(await pa.evaluate(text=>JBTIQuestions.forVersion(2).some((q,i)=>q.o[__JBTI__.S.ans[i]].t===text),oldQuote));
     assert.notEqual(oldQuote,evidence);
+    // A sender whose invite API is unreachable can still send the result and get a reply in chat.
+    await pa.locator('#duo-nick').fill('弱网测试');
+    await pa.getByRole('button',{name:'问问朋友，我真这样吗？'}).click();
+    await pa.getByRole('heading',{name:'把人格卡发给朋友'}).waitFor();
+    const manualLink=await pa.getByLabel('邀请链接').inputValue();
+    assert.deepEqual([...new URL(manualLink).searchParams.keys()].sort(),['card','src']);
+    const hostType=await pa.locator('#p-name').textContent();
+    const guest=await browser.newContext({viewport:{width:390,height:844}});
+    const pg=await guest.newPage();
+    await pg.route('**/social/**',r=>r.abort());
+    await pg.goto(manualLink);
+    await pg.locator('.friend-card').getByRole('heading',{name:hostType}).waitFor();
+    const options=pg.locator('#invite-panel > .vote-options button');
+    assert.equal(await options.count(),3);
+    await options.nth(1).click();
+    await pg.getByRole('button',{name:'复制评价，发给朋友'}).waitFor();
+    assert.match(await pg.locator('#invite-panel [aria-live=polite]').innerText(),/我觉得你像/);
+    await pg.locator('.friend-card').getByRole('button',{name:/我也测一个/}).click();
+    await pg.locator('#s-question.on').waitFor();
+    await guest.close();
+    await pa.keyboard.press('Escape');
     // Malformed caches and expired invites are recoverable without a script crash.
     const pc = await b.newPage();
     await pc.addInitScript(() => localStorage.setItem('jbti_report_v2', '{"qv":2,"answers":[]}'));
