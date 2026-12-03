@@ -1,0 +1,42 @@
+[
+  {
+    "direction": "大厂产品",
+    "id": "o9y2TB3cS5BhSU",
+    "title": "Summer Camp-AI 产品经理(Agent 设计方向)实习生",
+    "company": "百度",
+    "city": "北京市",
+    "education": "硕士生、博士生",
+    "deadline": "2027-01-01",
+    "checkedAt": "2026-12-03T09:02:20.938Z"
+  },
+  {
+    "direction": "技术研发",
+    "id": "o9y2TB3cS7xvbN",
+    "title": "测试开发工程师",
+    "company": "百度",
+    "city": "北京市",
+    "education": "大学生、硕士生、博士生",
+    "deadline": "2027-01-01",
+    "checkedAt": "2026-12-03T09:02:22.987Z"
+  },
+  {
+    "direction": "法律",
+    "id": "o9y2TB3cS6LYGk",
+    "title": "法务实习生(J91492)",
+    "company": "百度",
+    "city": "北京市",
+    "education": "大学生、硕士生、博士生",
+    "deadline": "2027-01-01",
+    "checkedAt": "2026-12-03T09:02:24.992Z"
+  },
+  {
+    "direction": "财会",
+    "id": "o9y2TB3cS5DiL4",
+    "title": "信息技术审计寒假实习生（IT Audit）",
+    "company": "毕马威咨询",
+    "city": "上海市",
+    "education": "大学生、硕士生、博士生",
+    "deadline": "2026-12-16",
+    "checkedAt": "2026-12-03T09:02:27.018Z"
+  }
+]

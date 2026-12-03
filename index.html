@@ -519,7 +519,7 @@ body{
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
-<link rel="stylesheet" href="experience.css?v=quiet-paper-1">
+<link rel="stylesheet" href="experience.css?v=job-note-1">
 </head>
 <body>
 <div class="app">
@@ -647,6 +647,13 @@ body{
       <section class="friend-verdict" id="friend-verdict" aria-label="朋友眼中的我" hidden></section>
       <div class="result-actions"><button class="cta" onclick="inviteProof()">问问朋友，我真这样吗？</button>
         <button class="text-action" onclick="sharePersonal()">晒我的结果卡 ↗</button></div>
+      <aside class="job-note" id="job-note" aria-labelledby="job-title" hidden>
+        <p class="job-aside" id="job-aside"></p>
+        <p class="job-source">潜历帮你翻到一份</p>
+        <h3 id="job-title"></h3>
+        <p id="job-location"></p><p id="job-deadline"></p>
+        <button type="button" class="text-action" id="job-open">去潜历看这个岗位 ↗</button>
+      </aside>
       <div id="proof-pair" class="reply-pair" hidden></div>
       <div class="rarity">人格档案 <b id="p-rarity">娱乐设定</b><span>·</span><span id="p-rarelabel"></span></div>
 
@@ -1564,6 +1571,6 @@ $('probe-input').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventD
 
 </script>
 <script src="persona-cards.js"></script>
-<script src="experience.js?v=quiet-paper-1"></script>
+<script src="experience.js?v=job-note-1"></script>
 </body>
 </html>

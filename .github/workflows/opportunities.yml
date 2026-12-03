@@ -1,0 +1,54 @@
+name: Refresh pilot job cards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 23 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pilot-job-directory
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/jbti-jobs" --no-audit --no-fund playwright@1.56.1
+      - run: NODE_PATH="$RUNNER_TEMP/jbti-jobs/node_modules" node scripts/refresh-opportunities.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-openings
+          path: opportunities.json
+          retention-days: 1
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-openings
+      - name: Publish verified openings to the pilot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- opportunities.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh verified pilot job cards'
+            git push origin HEAD:main
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

@@ -20,10 +20,11 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(result.status, Object.fromEntries(result.headers)); res.end(Buffer.from(await result.arrayBuffer())); return;
     }
     const path = resolve(root, '.' + (url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname)));
-    if (!path.startsWith(root.endsWith(sep) ? root : root + sep) || !types[extname(path)] || path.includes('/.')) { res.writeHead(404); res.end(); return; }
+    const contentType = path === resolve(root, 'opportunities.json') ? 'application/json' : types[extname(path)];
+    if (!path.startsWith(root.endsWith(sep) ? root : root + sep) || !contentType || path.includes('/.')) { res.writeHead(404); res.end(); return; }
     let data = await readFile(path);
     if (path.endsWith('/index.html')) data = Buffer.from(data.toString().replace("API_BASE: 'https://small-limit-15c4.kevinkong-hkkchina.workers.dev/'", `API_BASE: 'http://127.0.0.1:${port}'`));
-    res.writeHead(200, { 'Content-Type': types[extname(path)], 'Cache-Control': 'no-store' }); res.end(data);
+    res.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-store' }); res.end(data);
   } catch { res.writeHead(404); res.end('Not found'); }
 });
 server.listen(port, '127.0.0.1', () => console.log(`JBTI local preview: http://127.0.0.1:${port} (local SQLite, AI fallback)`));

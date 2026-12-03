@@ -200,12 +200,71 @@
     $('receipt-label').textContent='第 '+(index+1)+' 题 · '+scenes[index]+'，你选了';
     $('receipt-answer').textContent=bank[index].o[S.ans[index]].t;
   }
+  const jobNote=$('job-note');
+  const jobAsides=[null,'这次潜历当群里那个先刷到的朋友。','你和岗位实行偶遇制。巧了，今天遇到一个。','先从收藏夹里出来一下，这份还赶得上。'];
+  let jobRequest=0, activeJob=null, expiryTimer, seenJob='';
+  const jobObserver=new IntersectionObserver(entries=>{
+    if(activeJob && entries.some(entry=>entry.isIntersecting)){
+      const key=reportId+':'+activeJob.id;
+      if(key!==seenJob){track('sec_view',{sec:'opportunity'});seenJob=key}
+      jobObserver.unobserve(jobNote);
+    }
+  },{threshold:.4});
+  function hideJob(){
+    clearTimeout(expiryTimer);jobObserver.unobserve(jobNote);
+    jobNote.hidden=true;activeJob=null;
+  }
+  function validUntil(job){
+    // The directory shows dates in China time and does not promise a closing hour.
+    return Math.min(Date.parse(job.deadline+'T00:00:00+08:00'),Date.parse(job.checkedAt)+72*3600000);
+  }
+  function matchesJob(job,goal){
+    if(!job || !/^[A-Za-z0-9_-]{1,80}$/.test(job.id||'') ||
+      ![job.title,job.company,job.city,job.direction].every(v=>typeof v==='string'&&v.trim()) ||
+      !(validUntil(job)>Date.now()) || Date.parse(job.checkedAt)>Date.now())return false;
+    if(goal==='投行/咨询')return job.direction==='咨询'||job.title.includes('投行');
+    if(goal===job.direction || (goal.length>=2 && job.title.toLowerCase().includes(goal)))return true;
+    // Accept broad, explicit goals. A named employer, city or specialty must also match.
+    if(goal==='软件开发' || goal==='程序员')return job.direction==='技术研发';
+    if(goal==='四大')return ['毕马威','普华永道','德勤','安永'].some(name=>job.company.includes(name));
+    return false;
+  }
+  async function renderJob(){
+    const request=++jobRequest;
+    hideJob();
+    const aside=jobAsides[S.ans[4]], goal=S.dream?.trim().toLowerCase();
+    if(!aside || !goal || goal==='还没想好')return;
+    try{
+      // Every visitor reads the same public file. Goals and answers stay in the browser.
+      const response=await fetch('./opportunities.json',{cache:'no-cache',referrerPolicy:'no-referrer'});
+      if(!response.ok)return;
+      const jobs=await response.json();
+      if(request!==jobRequest || !Array.isArray(jobs))return;
+      const job=jobs.find(item=>matchesJob(item,goal));
+      if(!job)return;
+      activeJob=job;
+      $('job-aside').textContent=aside;
+      $('job-title').textContent=job.title;
+      $('job-location').textContent=job.company+' · '+job.city+(job.education?' · '+job.education:'');
+      const checked=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric'}).format(new Date(job.checkedAt));
+      $('job-deadline').textContent=job.deadline+' 截止 · '+checked+'核对';
+      jobNote.hidden=false;jobObserver.observe(jobNote);
+      expiryTimer=setTimeout(hideJob,Math.max(0,validUntil(job)-Date.now()));
+    }catch{ /* An unavailable directory must never interrupt a result or share. */ }
+  }
+  $('job-open').onclick=()=>{
+    if(!activeJob || validUntil(activeJob)<=Date.now()){hideJob();toast('这份岗位需要重新核对了');return}
+    track('tool_click',{tool:'opportunity',configured:1});flush(true);
+    location.assign('https://deeptalent-web-c-alpha-test.nx1.applysquare.net/jobs/'+activeJob.id);
+  };
+  window.addEventListener('pageshow',event=>{if(event.persisted && $('s-result').classList.contains('on'))renderJob()});
   const oldShowResult=showResult;
   showResult=()=>{
     advice.hidden=!S.probe.framing;adviceButton.hidden=!advice.hidden;
     publicCardURL='';shareMode='personal';echoShare=null;resetCard();
     $('friend-verdict').hidden=true;echoSignature='';
     oldShowResult();
+    renderJob();
     renderReceipt();
     revealPersona();
     $('p-tag').textContent=cards[S.persona.code][0];

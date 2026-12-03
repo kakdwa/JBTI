@@ -1,4 +1,10 @@
 [hidden]{display:none!important}
+.job-note{background:#fff8cf;border:2px solid var(--ink);border-radius:4px 11px 5px 6px;box-shadow:3px 3px 0 var(--ink);text-align:left;margin:18px 2px 22px;padding:16px;overflow-wrap:anywhere}
+.job-note .job-aside{margin:0 0 12px;padding-bottom:10px;border-bottom:1px dashed #a79a70;font:750 15px/1.55 var(--sans)}
+.job-note .job-source{margin:0 0 3px;color:var(--blue);font-weight:800;font-size:13px}
+.job-note h3{margin:0 0 6px;font:900 21px/1.35 var(--sans)}
+.job-note p{margin:2px 0;color:var(--ink);font:550 14px/1.55 var(--sans)}
+.job-note .text-action{margin-top:13px;width:100%}
 html{overflow-x:clip}
 .screen>*{min-width:0}
 .ticker{contain:paint}
