@@ -1,15 +1,5 @@
 [
   {
-    "direction": "大厂产品",
-    "id": "o9y2TB3cS5BhSU",
-    "title": "Summer Camp-AI 产品经理(Agent 设计方向)实习生",
-    "company": "百度",
-    "city": "北京市",
-    "education": "硕士生、博士生",
-    "deadline": "2027-01-01",
-    "checkedAt": "2026-12-04T04:23:37.186Z"
-  },
-  {
     "direction": "技术研发",
     "id": "o9y2TB3cS7xvbN",
     "title": "测试开发工程师",
@@ -17,7 +7,7 @@
     "city": "北京市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-04T04:23:41.889Z"
+    "checkedAt": "2026-12-04T11:36:02.783Z"
   },
   {
     "direction": "法律",
@@ -27,7 +17,7 @@
     "city": "北京市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-04T04:23:45.633Z"
+    "checkedAt": "2026-12-04T11:36:07.026Z"
   },
   {
     "direction": "财会",
@@ -37,6 +27,6 @@
     "city": "深圳市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2026-12-16",
-    "checkedAt": "2026-12-04T04:23:49.961Z"
+    "checkedAt": "2026-12-04T11:36:12.217Z"
   }
 ]
