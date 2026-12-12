@@ -7,7 +7,7 @@
     "city": "北京市",
     "education": "硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-11T12:09:34.151Z"
+    "checkedAt": "2026-12-12T12:22:55.463Z"
   },
   {
     "direction": "技术研发",
@@ -17,17 +17,7 @@
     "city": "北京市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-11T12:09:40.322Z"
-  },
-  {
-    "direction": "法律",
-    "id": "o9y2TB3cS6LYGk",
-    "title": "法务实习生(J91492)",
-    "company": "百度",
-    "city": "北京市",
-    "education": "大学生、硕士生、博士生",
-    "deadline": "2027-01-01",
-    "checkedAt": "2026-12-11T12:09:46.945Z"
+    "checkedAt": "2026-12-12T12:23:07.924Z"
   },
   {
     "direction": "财会",
@@ -37,6 +27,6 @@
     "city": "深圳市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2026-12-16",
-    "checkedAt": "2026-12-11T12:09:52.884Z"
+    "checkedAt": "2026-12-12T12:23:27.424Z"
   }
 ]
