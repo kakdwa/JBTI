@@ -7,7 +7,7 @@
     "city": "北京市",
     "education": "硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-14T10:52:39.401Z"
+    "checkedAt": "2026-12-15T16:54:15.617Z"
   },
   {
     "direction": "技术研发",
@@ -17,7 +17,7 @@
     "city": "北京市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-14T10:52:43.872Z"
+    "checkedAt": "2026-12-15T16:54:21.410Z"
   },
   {
     "direction": "法律",
@@ -27,16 +27,16 @@
     "city": "北京市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-14T10:52:48.021Z"
+    "checkedAt": "2026-12-15T16:54:26.494Z"
   },
   {
     "direction": "财会",
-    "id": "o9y2TB3cS7Cb2U",
-    "title": "深圳审计实习生招聘(MJ006511)",
-    "company": "毕马威咨询",
-    "city": "深圳市",
+    "id": "o9y2TB3cS87zbW",
+    "title": "内部审计部实习生",
+    "company": "药明生物",
+    "city": "上海市",
     "education": "大学生、硕士生、博士生",
-    "deadline": "2026-12-16",
-    "checkedAt": "2026-12-14T10:52:52.883Z"
+    "deadline": "2027-05-12",
+    "checkedAt": "2026-12-15T16:54:32.465Z"
   }
 ]
