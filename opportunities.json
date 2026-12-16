@@ -7,7 +7,7 @@
     "city": "北京市",
     "education": "硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-15T16:54:15.617Z"
+    "checkedAt": "2026-12-16T10:14:15.430Z"
   },
   {
     "direction": "技术研发",
@@ -17,7 +17,7 @@
     "city": "北京市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-15T16:54:21.410Z"
+    "checkedAt": "2026-12-16T10:14:20.407Z"
   },
   {
     "direction": "法律",
@@ -27,7 +27,7 @@
     "city": "北京市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-15T16:54:26.494Z"
+    "checkedAt": "2026-12-16T10:14:25.390Z"
   },
   {
     "direction": "财会",
@@ -37,6 +37,16 @@
     "city": "上海市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-05-12",
-    "checkedAt": "2026-12-15T16:54:32.465Z"
+    "checkedAt": "2026-12-16T10:14:29.531Z"
+  },
+  {
+    "direction": "量化",
+    "id": "o9y2UC81PgimgQ",
+    "title": "【2027应届】量化研究员（北、上）",
+    "company": "华夏基金",
+    "city": "上海市",
+    "education": "硕士生",
+    "deadline": "2026-12-22",
+    "checkedAt": "2026-12-16T10:14:37.646Z"
   }
 ]
