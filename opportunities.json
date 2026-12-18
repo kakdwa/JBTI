@@ -1,5 +1,15 @@
 [
   {
+    "direction": "大厂产品",
+    "id": "o9y2TB3cS5BhSU",
+    "title": "Summer Camp-AI 产品经理(Agent 设计方向)实习生",
+    "company": "百度",
+    "city": "北京市",
+    "education": "硕士生、博士生",
+    "deadline": "2027-01-01",
+    "checkedAt": "2026-12-18T02:31:13.793Z"
+  },
+  {
     "direction": "技术研发",
     "id": "o9y2TB3cS7xvbN",
     "title": "测试开发工程师",
@@ -7,7 +17,7 @@
     "city": "北京市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-17T03:21:36.278Z"
+    "checkedAt": "2026-12-18T02:31:18.544Z"
   },
   {
     "direction": "法律",
@@ -17,7 +27,7 @@
     "city": "北京市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-01-01",
-    "checkedAt": "2026-12-17T03:21:40.615Z"
+    "checkedAt": "2026-12-18T02:31:24.738Z"
   },
   {
     "direction": "财会",
@@ -27,16 +37,6 @@
     "city": "上海市",
     "education": "大学生、硕士生、博士生",
     "deadline": "2027-05-12",
-    "checkedAt": "2026-12-17T03:21:43.879Z"
-  },
-  {
-    "direction": "量化",
-    "id": "o9y2UC81PgimgQ",
-    "title": "【2027应届】量化研究员（北、上）",
-    "company": "华夏基金",
-    "city": "上海市",
-    "education": "硕士生",
-    "deadline": "2026-12-22",
-    "checkedAt": "2026-12-17T03:21:58.294Z"
+    "checkedAt": "2026-12-18T02:31:28.937Z"
   }
 ]
